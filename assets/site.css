@@ -111,6 +111,6 @@ summary{cursor:pointer;font-weight:700;min-height:28px}
 .place{margin:8px 0 10px}
 .place img{border-radius:12px;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .place figcaption{font-size:13px;color:var(--soft);margin-top:4px}
-.social{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;align-items:start;margin:12px 0}
+.social{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,330px));justify-content:center;gap:16px;align-items:start;margin:12px 0}
 .social blockquote{margin:0!important;max-width:100%!important;min-width:0!important}
 .social iframe{max-width:100%;border:0;border-radius:12px}
