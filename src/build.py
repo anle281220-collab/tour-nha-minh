@@ -5,7 +5,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
-from data import SITE, DEST, GEAR, POSTS, CREDITS, LINKS, KLOOK, AGODA, TRAVELOKA, shopee, EXTRA
+from data import SITE, DEST, GEAR, POSTS, CREDITS, LINKS, KLOOK, AGODA, TRAVELOKA, shopee, EXTRA, PLACE_IMG
 
 B, P, N = SITE["base"], SITE["path"], SITE["name"]
 e = lambda s: html.escape(str(s), quote=True)
@@ -39,9 +39,9 @@ def size(name):
 
 
 def pic(key, alt, big=False, eager=False):
-    if key == "hero":
-        w, h = size("hero-1280.webp")
-        return f'<img class="ph" src="{P}/img/hero-1280.webp" width="{w}" height="{h}" alt="{e(alt)}" fetchpriority="high">'
+    if key == "home":
+        w, h = size("home-1280.webp")
+        return f'<img class="ph" src="{P}/img/home-1280.webp" width="{w}" height="{h}" alt="{e(alt)}" fetchpriority="high">'
     w, h = size(f"{key}-900.webp")
     sizes = "100vw" if big else "(max-width:600px) 100vw, (max-width:900px) 50vw, 33vw"
     lazy = "" if eager else ' loading="lazy"'
@@ -51,7 +51,7 @@ def pic(key, alt, big=False, eager=False):
 
 def credit(key):
     alt, a, lic, u, _ = CMAP[key]
-    return f'<p class="cred">Ảnh: {e(alt)}, {e(a)}, {lic}, <a href="{u}" rel="nofollow noopener">Wikimedia Commons</a></p>'
+    return f'<p class="cred">Ảnh: {e(alt)}, {e(a)}, {lic}, <a href="{u}" rel="nofollow noopener">xem ảnh gốc</a></p>'
 
 
 def crumbs(items):
@@ -66,7 +66,7 @@ ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": B + "/#
 NAV = [("Trang chủ", "/"), ("Điểm đến", "/#diem-den"), ("Cẩm nang", "/cam-nang/"), ("Đồ du lịch", "/do-du-lich/"), ("Giới thiệu", "/gioi-thieu/")]
 
 
-def page(path, title, desc, body, ld=(), og_img="hero", active="", robots="index,follow", in_sitemap=True, og_type="website"):
+def page(path, title, desc, body, ld=(), og_img="home", active="", robots="index,follow", in_sitemap=True, og_type="website"):
     url = B + path
     if in_sitemap:
         URLS.append(path)
@@ -110,7 +110,7 @@ def page(path, title, desc, body, ld=(), og_img="hero", active="", robots="index
 <div><b>Liên hệ</b><p>Email: {e(SITE['email'])}<br><a href="{e(SITE['facebook'])}" rel="noopener">Fanpage Facebook</a></p></div>
 <div><b>Điểm đến</b><p>{" · ".join(f'<a href="{P}/du-lich-{d["slug"]}/">Du lịch {e(d["name"])}</a>' for d in DEST)}</p></div>
 </div>
-<details><summary>Nguồn ảnh</summary><ul>{"".join(f'<li>{e(c[0])}: {e(c[1])}, {c[2]}, <a href="{c[3]}" rel="nofollow noopener">Wikimedia Commons</a></li>' for c in CREDITS)}<li>Logo ghép từ ảnh "Vịnh Hạ Long nhìn từ trên cao" (Vyacheslav Argenberg, CC BY 4.0) và "Bãi biển Nha Trang" (Quangpraha, CC0).</li></ul></details>
+<details><summary>Nguồn ảnh</summary><ul>{"".join(f'<li>{e(c[0])}: {e(c[1])}, {c[2]}, <a href="{c[3]}" rel="nofollow noopener">xem ảnh</a></li>' for c in CREDITS)}<li>Logo ghép từ ảnh "Vịnh Hạ Long nhìn từ trên cao" (Vyacheslav Argenberg, CC BY 4.0) và "Bãi biển Nha Trang" (Quangpraha, CC0).</li></ul></details>
 </div></footer>
 </body>
 </html>
@@ -146,8 +146,8 @@ home = f"""<section class="hero">
 <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#diem-den">Chọn điểm đến</a><a class="btn alt" href="{P}/do-du-lich/">Đồ du lịch nên mang</a></div></div>
 <div class="facts"><div><b>{len(DEST)}</b>điểm đến trong nước</div><div><b>{len(GEAR)}</b>món đồ du lịch nên có</div><div><b>3</b>sàn đặt dịch vụ uy tín</div></div>
 </div>
-<div class="heroart">{pic("hero", "Vịnh Hạ Long nhìn từ trên cao, những đảo đá vôi và thuyền du lịch")}</div>
-{credit("hero")}
+<div class="heroart">{pic("home", CMAP["home"][0])}</div>
+{credit("home")}
 </section>
 <section class="band wrap" id="diem-den"><h2>Biển đảo</h2>
 <div class="grid">{"".join(destcard(d) for d in DEST if d["slug"] in SEA)}</div>
@@ -176,7 +176,7 @@ for d in DEST:
          ("cach-den", f"Đến {nm} bằng phương tiện gì?", f'<p>{e(d["go"])}</p><div class="aff"><a class="tv" href="{e(link(d["slug"] + ":traveloka", TRAVELOKA))}" {REL}>Tìm vé máy bay trên Traveloka</a></div>'),
          ("di-chuyen", f"Di chuyển tại {nm}", f"<p>{e(x['move'])}</p>"),
          ("o-dau", f"Nên ở đâu khi du lịch {nm}?", f'<p>{e(d["stay"])}</p><div class="aff"><a class="a" href="{e(link(d["slug"] + ":agoda", AGODA))}" {REL}>Xem khách sạn {nm} trên Agoda</a></div>'),
-         ("dia-diem", f"Địa điểm du lịch {nm} nên đến", "".join(f"<h3>{i + 1}. {e(a)}</h3><p>{e(b)}</p>" for i, (a, b) in enumerate(d["see"])) +
+         ("dia-diem", f"Địa điểm du lịch {nm} nên đến", "".join(f"<h3>{i + 1}. {e(a)}</h3>" + (f'<figure class="place">{pic(PLACE_IMG[d["slug"]][i], CMAP[PLACE_IMG[d["slug"]][i]][0])}<figcaption>{e(CMAP[PLACE_IMG[d["slug"]][i]][0])}. Ảnh: <a href="{CMAP[PLACE_IMG[d["slug"]][i]][3]}" rel="nofollow noopener">Unsplash</a></figcaption></figure>' if PLACE_IMG[d["slug"]][i] else "") + f"<p>{e(b)}</p>" for i, (a, b) in enumerate(d["see"])) +
           f'<div class="aff"><a class="k" href="{e(link(d["slug"] + ":klook", KLOOK))}" {REL}>Đặt vé tham quan, tour {nm} trên Klook</a></div>'),
          ("an-gi", f"Ăn gì khi du lịch {nm}?", '<ul class="eat">' + "".join(f"<li>{e(v)}</li>" for v in d["eat"]) + "</ul>"),
          ("lich-trinh", f"Gợi ý lịch trình du lịch {nm} tự túc", '<ol class="days">' + "".join(f'<li><span class="n">{a}</span><span>{e(b)}</span></li>' for a, b in x["plan"]) + "</ol>"),
@@ -219,7 +219,7 @@ for p in POSTS:
             + "".join(f"<p>{e(x)}</p>" for x in p["b"]) +
             f'<h2>Đồ nên mang</h2><div class="gear">{"".join(gearcard(GMAP[g]) for g in p["gear"])}</div></article>'
             f'<h2 style="margin-top:32px">Điểm đến gợi ý</h2><div class="grid">{"".join(destcard(d) for d in rel)}</div></section>')
-    page(path, f'{p["t"]} | {N}', p["desc"], body, [cld, article_ld(path, p["t"], p["desc"], "hero", p["date"])], active="/cam-nang/", og_type="article")
+    page(path, f'{p["t"]} | {N}', p["desc"], body, [cld, article_ld(path, p["t"], p["desc"], "home", p["date"])], active="/cam-nang/", og_type="article")
 
 # ---------- Giới thiệu ----------
 cb, cld = crumbs([("Trang chủ", "/"), ("Giới thiệu", None)])

@@ -108,3 +108,6 @@ summary{cursor:pointer;font-weight:700;min-height:28px}
 .guide .gear{grid-template-columns:minmax(0,1fr)}
 @media(max-width:900px){.guide{grid-template-columns:minmax(0,1fr)}.toc{position:static}.gear{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.gear{grid-template-columns:minmax(0,1fr)}}
+.place{margin:8px 0 10px}
+.place img{border-radius:12px;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.place figcaption{font-size:13px;color:var(--soft);margin-top:4px}

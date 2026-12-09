@@ -71,7 +71,7 @@ DEST = [
      "faq": [("Đi Sa Pa mấy ngày?", "3 ngày 2 đêm là vừa: một ngày Fansipan, một ngày đi bản và ruộng bậc thang."),
              ("Lên Fansipan có phải leo bộ không?", "Không, có cáp treo lên gần đỉnh, chỉ còn một đoạn bậc thang ngắn.")],
      "gear": ["ao-am", "giay-di-bo", "sac-du-phong"]},
-    {"slug": "da-nang-hoi-an", "name": "Đà Nẵng – Hội An", "img": "hoi-an",
+    {"slug": "da-nang-hoi-an", "name": "Đà Nẵng – Hội An", "img": "da-nang-hoi-an",
      "desc": "Kinh nghiệm du lịch Đà Nẵng – Hội An tự túc: mùa đẹp, biển Mỹ Khê, Bà Nà Hills, phố cổ Hội An, rừng dừa Bảy Mẫu, mì Quảng, cao lầu. Gợi ý đặt khách sạn và vé Bà Nà.",
      "intro": "Đà Nẵng có biển Mỹ Khê dài, Bà Nà Hills và cầu Rồng. Cách khoảng 30 km là phố cổ Hội An, Di sản văn hóa thế giới, đẹp nhất khi lên đèn lồng buổi tối. Gộp hai nơi trong một chuyến là hợp lý nhất.",
      "when": "Từ tháng 2 đến tháng 8 ít mưa, nắng đẹp. Tháng 10–11 là mùa mưa bão miền Trung, Hội An có thể ngập.",
@@ -131,15 +131,51 @@ POSTS = [
      "gear": ["ao-am", "thuoc-say-xe"]},
 ]
 
+# Ảnh: Unsplash (giấy phép Unsplash, dùng miễn phí cả thương mại). (mô tả, tác giả, giấy phép, link, khóa ảnh)
 CREDITS = [
-    ("Vịnh Hạ Long nhìn từ trên cao", "Vyacheslav Argenberg", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Ha_Long_Bay,_Vietnam,_View_from_above.jpg", "hero"),
-    ("Hồ Xuân Hương, Đà Lạt", "Ryan Milani", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:The_lakein_Dalat_(16978657301).jpg", "da-lat"),
-    ("Bãi Sao, Phú Quốc", "Trantuonglam", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Bai-sao-phu-quoc-tuonglamphotos.jpg", "phu-quoc"),
-    ("Du thuyền trên vịnh Hạ Long", "Jakub Hałun", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:View_of_sea_from_Titov_Island,_Ha_Long_Bay,_Vietnam,_20240128_1337_3732.jpg", "ha-long"),
-    ("Ruộng bậc thang Sa Pa", "Christophe95", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Rice_terraces_in_Sa_Pa_02.jpg", "sa-pa"),
-    ("Phố cổ Hội An về đêm", "Mig Gilbert", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Lanterns_in_Hoi_An_(40542858941).jpg", "hoi-an"),
-    ("Bãi biển Nha Trang", "Quangpraha", "CC0", "https://commons.wikimedia.org/wiki/File:Nha-trang-3039566.jpg", "nha-trang"),
+    ('Vịnh Hạ Long lúc hoàng hôn nhìn từ trên cao', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/karst-islands-in-the-ocean-at-sunset-wTJQjCQm90k', 'home'),
+    ('Đồi thông Đà Lạt trong sương sớm', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/a-grassy-field-with-trees-and-mountains-in-the-background-Fl3bY0hWXv4', 'da-lat'),
+    ('Bãi biển cát trắng nước xanh ở Phú Quốc', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/a-beach-with-palm-trees-and-a-white-sand-beach-r6CIzamxaek', 'phu-quoc'),
+    ('Thuyền du lịch giữa các đảo đá vôi vịnh Hạ Long', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/high-angle-photography-of-boats-on-water-near-hill-during-daytime-vcu-OZBxxRk', 'ha-long'),
+    ('Ruộng bậc thang và bản làng Sa Pa nhìn từ trên cao', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/terraced-rice-fields-in-mountain-valley-9r2yeRccyls', 'sa-pa'),
+    ('Phố cổ Hội An lên đèn lồng buổi tối', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/a-group-of-people-riding-bikes-down-a-street-dpj0K1CEjAw', 'da-nang-hoi-an'),
+    ('Bờ biển Nha Trang nhìn từ trên cao', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/aerial-view-of-beach-dLkyhhC-e6Y', 'nha-trang'),
+    ('Đồi chè xanh ở Đà Lạt', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/woman-in-white-dress-standing-on-green-grass-field-under-white-clouds-during-daytime-vjugbPUhmlE', 'dl-che'),
+    ('Hái dâu tây tại vườn', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/a-person-holding-a-container-of-strawberries-in-their-hands-8BePym2KiqE', 'dl-dau'),
+    ('Nhà ga Đà Lạt với ba mái nhọn', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/a-building-with-a-clock-on-the-front-of-it-SeJuYBYRUro', 'dl-ga'),
+    ('Bãi biển hàng dừa ở Phú Quốc', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/green-palm-trees-near-beach-umbrellas-during-daytime-DxKMiUXirxg', 'pq-sao'),
+    ('Cáp treo vượt biển ở Phú Quốc', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/cable-cars-travel-between-towers-over-a-bay-bFXZGMoE5yE', 'pq-cap'),
+    ('Lặn ngắm san hô', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/a-person-swimming-in-the-water-near-a-coral-reef-TNWUR__bOCE', 'pq-lan'),
+    ('Quầy hải sản ở chợ đêm', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/fresh-seafood-displayed-on-ice-at-a-market-zNsXLClT73o', 'pq-cho'),
+    ('Hoàng hôn trên biển Phú Quốc', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/a-beach-at-sunset-with-a-boat-in-the-water-2fhd8aZTn38', 'pq-hh'),
+    ('Du thuyền trên vịnh Hạ Long', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/a-large-body-of-water-filled-with-lots-of-boats-DTPWYhYTBg0', 'hl-tau'),
+    ('Chèo kayak trong hang ở Hạ Long', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/a-group-of-people-in-canoes-paddling-through-a-cave-z944TIu1kZ0', 'hl-kayak'),
+    ('Bãi biển nước xanh giữa núi đá vôi vịnh Hạ Long', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/boats-on-turquoise-ha-long-bay-kG7pOXbBfNs', 'hl-titop'),
+    ('Cáp treo Nữ Hoàng ở Hạ Long', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/cable-car-over-blue-water-with-boats-below-bnCckUe_Dus', 'hl-cap'),
+    ('Đỉnh Fansipan trên biển mây', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/a-flag-on-top-of-a-mountain-with-clouds-in-the-background-lQbryBcD_ZY', 'sp-fan'),
+    ('Bản làng giữa ruộng lúa Sa Pa', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/a-small-village-in-the-mountains-vAO0avD3Zn8', 'sp-ban'),
+    ('Thung lũng ruộng bậc thang Sa Pa', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/the-sun-is-setting-over-a-green-valley-DY5cv04E42I', 'sp-ruong'),
+    ('Núi rừng phủ mây vùng Sa Pa', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/a-mountain-covered-in-clouds-and-trees-Oma87oH2nDE', 'sp-deo'),
+    ('Biển Mỹ Khê, Đà Nẵng', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/a-sandy-beach-with-people-on-it-and-a-city-in-the-background-BlYE8b80UHo', 'dn-bien'),
+    ('Cầu Vàng ở Bà Nà Hills', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/golden-bridge-held-by-giant-hands-in-vietnam-CsoQ-jm_0vQ', 'dn-cau'),
+    ('Thuyền trên sông Hoài, Hội An', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/a-group-of-people-in-small-boats-on-a-river-owU4CVUvEyM', 'dn-pho'),
+    ('Thuyền thúng ở rừng dừa Bảy Mẫu', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/round-boats-in-a-canal-with-palm-trees-and-buildings-mH3qolw-dMg', 'dn-dua'),
+    ('Ngũ Hành Sơn nhìn từ trên cao', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/a-view-of-a-city-with-mountains-in-the-background-QLka5L-QTOI', 'dn-nhs'),
+    ('Lặn ngắm cá ở biển Nha Trang', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/a-person-under-water-with-a-lot-of-fish-vHwXbVAGfRU', 'nt-dao'),
+    ('Rạn san hô nhiều màu', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/an-underwater-view-of-a-colorful-coral-reef-HYHYGLs-Rp8', 'nt-sanho'),
+    ('Tháp Bà Ponagar', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/brown-concrete-building-under-blue-sky-during-daytime-8QzLXq2R6a0', 'nt-thap'),
+    ('Tắm bùn khoáng', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/woman-covered-in-mud-with-arms-raised-2bm_ZcaGw9c', 'nt-bun'),
 ]
+
+# Ảnh cho từng địa điểm trong mục "Địa điểm" (theo đúng thứ tự "see"; None = không có ảnh)
+PLACE_IMG = {
+    "da-lat": [None, "dl-che", None, "dl-dau", "dl-ga"],
+    "phu-quoc": ["pq-sao", "pq-cap", "pq-lan", "pq-cho", "pq-hh"],
+    "ha-long": ["hl-tau", "hl-kayak", None, "hl-titop", "hl-cap"],
+    "sa-pa": ["sp-fan", "sp-ban", "sp-ruong", None, "sp-deo"],
+    "da-nang-hoi-an": ["dn-bien", "dn-cau", "dn-pho", "dn-dua", "dn-nhs"],
+    "nha-trang": ["nt-dao", "nt-sanho", "nt-thap", "nt-bun", None],
+}
 
 # Phần mở rộng cho bài cẩm nang (theo dàn bài các web top Google):
 # move = đi lại tại chỗ, cost = các khoản chi chính, plan = lịch trình gợi ý, tips = mẹo
