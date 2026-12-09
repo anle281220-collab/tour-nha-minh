@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anle281220-collab.github.io/tour-nha-minh/sitemap.xml
