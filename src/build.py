@@ -14,7 +14,7 @@ GMAP = {g["id"]: g for g in GEAR}
 CMAP = {c[4]: c for c in CREDITS}
 URLS = []
 REL = 'rel="sponsored nofollow noopener" target="_blank"'
-MARK = open(os.path.join(ROOT, "assets", "logo-mark.svg"), encoding="utf-8").read().replace('<svg ', '<svg width="40" height="40" aria-hidden="true" ', 1)
+MARK = f'<img src="{P}/assets/logo-mark.webp" width="40" height="40" alt="">'
 DISC = f'<p class="disc">Bài viết có link tiếp thị liên kết (affiliate). Khi bạn đặt dịch vụ hoặc mua hàng qua link, {N} có thể nhận hoa hồng từ sàn, giá bạn trả không đổi. <a href="{P}/gioi-thieu/#affiliate">Tìm hiểu thêm</a>.</p>'
 
 
@@ -90,7 +90,6 @@ def page(path, title, desc, body, ld=(), og_img="hero", active="", robots="index
 <meta property="og:image" content="{B}/img/{og_img}.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a4f5c">
-<link rel="icon" href="{P}/assets/logo-mark.svg" type="image/svg+xml">
 <link rel="icon" href="{P}/assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="{P}/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -111,7 +110,7 @@ def page(path, title, desc, body, ld=(), og_img="hero", active="", robots="index
 <div><b>Liên hệ</b><p>Email: {e(SITE['email'])}<br><a href="{e(SITE['facebook'])}" rel="noopener">Fanpage Facebook</a></p></div>
 <div><b>Điểm đến</b><p>{" · ".join(f'<a href="{P}/du-lich-{d["slug"]}/">Du lịch {e(d["name"])}</a>' for d in DEST)}</p></div>
 </div>
-<details><summary>Nguồn ảnh</summary><ul>{"".join(f'<li>{e(c[0])}: {e(c[1])}, {c[2]}, <a href="{c[3]}" rel="nofollow noopener">Wikimedia Commons</a></li>' for c in CREDITS)}</ul></details>
+<details><summary>Nguồn ảnh</summary><ul>{"".join(f'<li>{e(c[0])}: {e(c[1])}, {c[2]}, <a href="{c[3]}" rel="nofollow noopener">Wikimedia Commons</a></li>' for c in CREDITS)}<li>Logo ghép từ ảnh "Vịnh Hạ Long nhìn từ trên cao" (Vyacheslav Argenberg, CC BY 4.0) và "Bãi biển Nha Trang" (Quangpraha, CC0).</li></ul></details>
 </div></footer>
 </body>
 </html>
