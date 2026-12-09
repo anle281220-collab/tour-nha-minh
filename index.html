@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tour Nhà Mình</title>
+<meta name="claude:search" content="Website mẫu bán tour du lịch trong nước bằng tiếng Việt, theo mô hình đại lý của công ty lữ hành. Có trang chủ, danh sách tour, trang chi tiết với lịch trình, giá gồm và không gồm, chính sách hủy, nút Zalo và gọi ngay, form đặt tư vấn, trang giới thiệu và cẩm nang du lịch. Giao diện màu biển xanh và cát vàng, ảnh thật của từng điểm đến, xem tốt trên điện thoại.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm, trustworthy small travel agent
+   IDEA a seaside travel poster and printed tour brochure
+   PICTURE layered landscape scenes drawn for each destination
+   COLOUR white ground, deep sea #0a4f5c, sand #ffd27a, coral accent #f2603d
+   TYPE Be Vietnam Pro 800 for titles, Be Vietnam Pro for text
+   LAYOUT title band across the top, scene full width beneath; cards in 3 / 2 / 1 columns */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a1f);--ink:light-dark(#12272d,#e8f1f2);--soft:light-dark(#5b6f74,#a7bcc0);--sea:light-dark(#0a4f5c,#1b7a8a);--sand:light-dark(#fff3d6,#1d2b2e);--sandd:#ffd27a;--coral:#f2603d;--line:light-dark(#dfe7e8,#26393e);--card:light-dark(#ffffff,#132429)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;padding-bottom:76px}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(32px,5.2vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.note{font-size:13px;color:var(--soft)}
+.demo{background:var(--sandd);color:#3a2a00;font-size:13px;text-align:center;padding:6px 16px}
+header{position:sticky;top:0;z-index:20;background:var(--sea);color:#fff}
+.nav{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px)}
+.logo{font-weight:800;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav nav a{text-decoration:none;padding:8px 10px;border-radius:8px;font-weight:500}
+.nav nav a.on,.nav nav a:hover{background:rgba(255,255,255,.16)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;border:0;font:700 16px "Be Vietnam Pro",sans-serif;text-decoration:none;cursor:pointer;background:var(--coral);color:#fff}
+.btn.alt{background:#fff;color:var(--sea);box-shadow:inset 0 0 0 2px var(--sea)}
+.btn.zalo{background:#0068ff}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sandd);outline-offset:2px}
+.hero{background:var(--sea);color:#fff}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding-bottom:28px}
+.hero p{font-size:17px;max-width:60ch;opacity:.92;margin:0 0 18px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.facts div{border-top:2px solid var(--sandd);padding-top:8px;font-size:14px}
+.facts b{display:block;font-size:22px}
+.ph{display:block;width:100%;height:100%;object-fit:cover}
+.cred{font-size:13px;color:var(--soft);margin:6px max(5vw,16px) 0;max-width:1240px}
+.hero .cred{color:#cfe3e6;margin:0;padding:6px max(5vw,16px)}
+.heroart{height:clamp(220px,32vw,380px)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none}
+.card .art{height:170px}
+.card .in{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--soft)}
+.price{font-size:20px;font-weight:800;color:var(--coral);white-space:nowrap}
+.price small{font-size:13px;font-weight:500;color:var(--soft)}
+.card .go{margin-top:auto;font-weight:700;color:var(--sea)}
+.sand{background:var(--sand)}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.why div{border-left:3px solid var(--sea);padding-left:14px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 48px;align-items:start}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:22px}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.post{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:14px}
+.post span{font-size:13px;color:var(--coral);font-weight:700}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+label{display:flex;flex-direction:column;gap:4px;font-weight:500;font-size:15px}
+label.full,form .full{grid-column:1/-1}
+input,select,textarea{font:16px "Be Vietnam Pro",sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:46px}
+.err{color:var(--coral);font-size:14px;min-height:1em}
+.ok{background:var(--sand);border-radius:16px;padding:20px}
+.ok pre{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:12px;font:14px/1.5 "Be Vietnam Pro",sans-serif}
+.dhero{height:clamp(200px,30vw,340px)}
+.detail{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px 48px;align-items:start}
+.side{position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:10px}
+.days{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.days li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px}
+.days .n{background:var(--sea);color:#fff;border-radius:10px;padding:6px 10px;font-weight:800;white-space:nowrap;height:max-content}
+.inc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.inc ul{padding-left:20px;margin:0}
+.inc li{margin:4px 0}
+.box{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:22px}
+.crumb{font-size:14px;margin-bottom:10px}
+article{max-width:70ch}
+footer{background:#0a2f37;color:#d6e6e8;font-size:15px}
+footer .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+footer a{color:#fff}
+details{margin-top:24px;background:rgba(255,255,255,.06);border-radius:12px;padding:12px 16px}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+.fab{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:10px;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 92%,transparent);border-top:1px solid var(--line)}
+.fab .btn{flex:1;max-width:260px}
+[data-view]{display:none}[data-view].show{display:block}
+@media(max-width:900px){.grid,.posts{grid-template-columns:repeat(2,minmax(0,1fr))}.why{grid-template-columns:repeat(2,minmax(0,1fr))}.detail{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:600px){.hero .top,.split,.inc,footer .cols{grid-template-columns:minmax(0,1fr)}.grid,.posts,.why{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.nav nav a{padding:6px 8px;font-size:15px}.logo{font-size:18px}}
+@media(prefers-reduced-motion:no-preference){.sun{animation:rise 2.4s ease-out both}@keyframes rise{from{transform:translateY(30px);opacity:0}}}
+</style>
+</head>
+<body>
+<div class="demo">Bản mẫu: tên thương hiệu, công ty lữ hành, số điện thoại và giá tour đều là ví dụ, cần thay bằng thông tin thật. Ảnh là ảnh thật từ Wikimedia Commons.</div>
+<header><div class="nav">
+<a class="logo" href="#trang-chu"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="11" r="7" fill="#ffd27a"/><path d="M2 22q6-5 12 0t12 0v4H2z" fill="#fff"/></svg>Tour Nhà Mình</a>
+<nav><a href="#trang-chu">Trang chủ</a><a href="#tour">Tour</a><a href="#cam-nang">Cẩm nang</a><a href="#gioi-thieu">Giới thiệu</a><a href="#tu-van">Đặt tư vấn</a></nav>
+</div></header>
+
+<main>
+<section data-view="trang-chu">
+<div class="hero">
+<div class="band wrap top">
+<div><h1>Tour gia đình trọn gói, hỏi gì cũng có người trả lời ngay</h1>
+<p>Chúng tôi là đại lý bán tour của một công ty lữ hành có giấy phép. Bạn đặt đúng giá công ty, thanh toán thẳng cho công ty, còn chúng tôi lo tư vấn từ lúc chọn tour tới lúc về nhà.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#tour">Xem tour</a><a class="btn alt" href="#tu-van">Nhờ tư vấn miễn phí</a></div></div>
+<div class="facts"><div><b>6</b>tour trong nước</div><div><b>2–4</b>ngày mỗi chuyến</div><div><b>15 phút</b>trả lời Zalo giờ hành chính</div></div>
+</div>
+<div class="heroart"><img class="ph" src="img/hero.jpg" alt="Vịnh Hạ Long nhìn từ trên cao, những đảo đá vôi và thuyền du lịch"></div>
+<p class="cred">Ảnh: Vịnh Hạ Long, Vyacheslav Argenberg, CC BY 4.0, Wikimedia Commons</p>
+</div>
+<div class="band wrap"><h2>Tour đang bán</h2><p class="note">Giá “từ” là giá mẫu cho 1 người lớn, sẽ thay theo bảng giá của công ty lữ hành.</p><div class="grid" id="featured"></div></div>
+<div class="sand"><div class="band wrap"><h2>Vì sao đặt qua chúng tôi</h2><div class="why">
+<div><h3>Đúng giá công ty</h3><p>Không cộng thêm phí tư vấn. Giá bạn trả bằng giá công ty lữ hành niêm yết.</p></div>
+<div><h3>Tiền đi thẳng</h3><p>Bạn đặt cọc và thanh toán vào tài khoản của công ty lữ hành, có hợp đồng và hóa đơn.</p></div>
+<div><h3>Hợp gia đình có con nhỏ</h3><p>Chọn lịch trình nhẹ nhàng, khách sạn gần biển, có giá riêng cho trẻ em.</p></div>
+<div><h3>Có người theo suốt chuyến</h3><p>Trước, trong và sau chuyến đi đều nhắn Zalo được cho người tư vấn của bạn.</p></div>
+</div></div></div>
+<div class="band wrap split">
+<div><h2>Khách nói gì</h2><div class="empty"><p><b>Chỗ này dành cho đánh giá của khách thật.</b></p><p class="note">Sau mỗi chuyến đi, xin khách vài câu nhận xét và một tấm ảnh (được khách đồng ý), rồi đăng vào đây. Không dùng đánh giá tự viết.</p></div></div>
+<div><h2>Vé và khách sạn</h2><p>Ngoài tour trọn gói, chúng tôi nhận báo giá phòng khách sạn, vé tham quan và vé máy bay cho chuyến tự túc. Nhắn Zalo ngày đi, số người và nơi muốn ở, chúng tôi gửi 2–3 lựa chọn trong ngày.</p><a class="btn zalo" href="https://zalo.me/0900000000">Hỏi giá phòng qua Zalo</a></div>
+</div>
+<div class="sand"><div class="band wrap"><h2>Cẩm nang du lịch</h2><div class="posts" id="postlist1"></div></div></div>
+</section>
+
+<section data-view="tour"><div class="band wrap"><h1>Tất cả tour</h1><p class="note">6 tour mẫu. Giai đoạn đầu nên bán 5–10 tour ở 2–3 điểm đến bạn hiểu rõ nhất.</p><div class="grid" id="alltours"></div></div></section>
+
+<section data-view="chi-tiet" id="detail"></section>
+
+<section data-view="cam-nang"><div class="band wrap"><h1>Cẩm nang du lịch</h1><p class="note">Bài mẫu. Viết bài thật từ câu hỏi khách hay hỏi nhất.</p><div class="posts" id="postlist2"></div></div></section>
+
+<section data-view="bai-viet" id="postview"></section>
+
+<section data-view="gioi-thieu"><div class="band wrap split">
+<div><h1>Chúng tôi là đại lý, không tự tổ chức tour</h1>
+<p>Tour Nhà Mình là đại lý bán tour chính thức của <b>Công ty TNHH Lữ hành Mẫu</b>, giấy phép kinh doanh lữ hành nội địa số 00-000/GP (thông tin mẫu).</p>
+<p>Mọi tour trên website do công ty lữ hành tổ chức: xe, khách sạn, hướng dẫn viên và bảo hiểm. Chúng tôi tư vấn, giữ chỗ và chăm sóc bạn. Hợp đồng du lịch ký giữa bạn và công ty lữ hành, tiền cọc chuyển thẳng vào tài khoản công ty.</p>
+<div class="box"><h3>Thông tin công ty lữ hành đối tác</h3>
+<p>Tên: Công ty TNHH Lữ hành Mẫu<br>Mã số thuế: 0000000000<br>Giấy phép lữ hành: 00-000/GP<br>Địa chỉ: 123 Đường Mẫu, Quận Mẫu<br>Tra cứu giấy phép tại website của Cục Du lịch Quốc gia Việt Nam.</p></div>
+</div>
+<div><h2>Người tư vấn</h2><div class="empty"><p><b>Ảnh và vài dòng về bạn.</b></p><p class="note">Ví dụ: tên, đã đi những nơi nào, vì sao làm nghề này. Khách mua tour vì tin người tư vấn, nên viết thật và gần gũi.</p></div>
+<div class="box"><h3>Liên hệ</h3><p>Zalo và điện thoại: 0900 000 000<br>Facebook: facebook.com/tournhaminh<br>Giờ tư vấn: 8:00–21:00 mỗi ngày</p></div></div>
+</div></section>
+
+<section data-view="tu-van"><div class="band wrap split">
+<div><h1>Đặt tư vấn miễn phí</h1><p>Để lại vài thông tin, chúng tôi gọi hoặc nhắn Zalo cho bạn trong giờ làm việc với 2–3 gợi ý tour hợp ngân sách.</p>
+<p class="note">Không cần đặt cọc ở bước này. Khi chốt tour, bạn thanh toán thẳng cho công ty lữ hành theo hợp đồng.</p>
+<div id="okbox"></div></div>
+<form id="f" novalidate>
+<label>Họ tên *<input id="fn" autocomplete="name"></label>
+<label>Số điện thoại / Zalo *<input id="fp" inputmode="tel" autocomplete="tel"></label>
+<label class="full">Tour quan tâm<select id="ft"></select></label>
+<label>Ngày dự kiến đi<input id="fd" type="date"></label>
+<label>Ngân sách mỗi người<select id="fb"><option>Chưa rõ</option><option>Dưới 3 triệu</option><option>3–5 triệu</option><option>5–8 triệu</option><option>Trên 8 triệu</option></select></label>
+<label>Người lớn<input id="fa" type="number" min="1" value="2"></label>
+<label>Trẻ em<input id="fk" type="number" min="0" value="1"></label>
+<label class="full">Bạn muốn chuyến đi thế nào?<textarea id="fm" rows="3" placeholder="Ví dụ: nhẹ nhàng, có biển, bé 5 tuổi"></textarea></label>
+<div class="err full" id="fe"></div>
+<button class="btn full" type="submit">Gửi yêu cầu tư vấn</button>
+</form>
+</div></section>
+</main>
+
+<footer><div class="band wrap"><div class="cols">
+<div><b style="font-size:18px">Tour Nhà Mình</b><p>Đại lý bán tour của Công ty TNHH Lữ hành Mẫu. Giá và lịch trình theo công ty lữ hành, có thể thay đổi theo mùa.</p></div>
+<div><b>Liên hệ</b><p>Zalo / điện thoại: <a href="tel:0900000000">0900 000 000</a><br>Facebook: facebook.com/tournhaminh</p></div>
+<div><b>Trang</b><p><a href="#tour">Tour</a> · <a href="#cam-nang">Cẩm nang</a> · <a href="#gioi-thieu">Giới thiệu</a> · <a href="#tu-van">Đặt tư vấn</a></p></div>
+</div>
+<details><summary>Nguồn ảnh</summary><ul><li>Vịnh Hạ Long nhìn từ trên cao: Vyacheslav Argenberg, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:Ha_Long_Bay,_Vietnam,_View_from_above.jpg">Wikimedia Commons</a></li><li>Hồ Xuân Hương, Đà Lạt: Ryan Milani, CC BY-SA 2.0, <a href="https://commons.wikimedia.org/wiki/File:The_lakein_Dalat_(16978657301).jpg">Wikimedia Commons</a></li><li>Bãi Sao, Phú Quốc: Trantuonglam, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Bai-sao-phu-quoc-tuonglamphotos.jpg">Wikimedia Commons</a></li><li>Du thuyền trên vịnh Hạ Long: Jakub Hałun, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:View_of_sea_from_Titov_Island,_Ha_Long_Bay,_Vietnam,_20240128_1337_3732.jpg">Wikimedia Commons</a></li><li>Ruộng bậc thang Sa Pa: Christophe95, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Rice_terraces_in_Sa_Pa_02.jpg">Wikimedia Commons</a></li><li>Phố cổ Hội An về đêm: Mig Gilbert, CC BY-SA 2.0, <a href="https://commons.wikimedia.org/wiki/File:Lanterns_in_Hoi_An_(40542858941).jpg">Wikimedia Commons</a></li><li>Bãi biển Nha Trang: Quangpraha, CC0, <a href="https://commons.wikimedia.org/wiki/File:Nha-trang-3039566.jpg">Wikimedia Commons</a></li></ul><p>Ảnh được thu nhỏ để tải nhanh. Giấy phép: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>, CC0.</p></details>
+<details><summary>Dành cho chủ website: cần thay gì trước khi đăng</summary><ul>
+<li>Tên thương hiệu, logo, số Zalo và số điện thoại thật (tìm “0900000000”).</li>
+<li>Tên, mã số thuế, số giấy phép và địa chỉ của công ty lữ hành đã ký hợp đồng đại lý.</li>
+<li>Giá, lịch trình, gồm/không gồm, chính sách hủy: chép đúng từ tài liệu của công ty lữ hành, kiểm tra lại mỗi mùa.</li>
+<li>Ảnh hiện tại lấy từ Wikimedia Commons, được dùng miễn phí nếu ghi tên tác giả và giấy phép (đã ghi ở mục Nguồn ảnh). Khi có ảnh của công ty lữ hành hoặc ảnh tự chụp thì thay vào. Không lấy ảnh trên mạng khi chưa được phép.</li>
+<li>Form tư vấn: khi dựng trên Ladipage hoặc Wix, nối form với Google Sheets để mỗi yêu cầu tự vào một dòng.</li>
+<li>Đánh giá khách: chỉ đăng nhận xét thật, có sự đồng ý của khách.</li>
+</ul></details>
+</div></footer>
+
+<div class="fab"><a class="btn zalo" href="https://zalo.me/0900000000">Nhắn Zalo</a><a class="btn" href="tel:0900000000">Gọi 0900 000 000</a></div>
+
+<script>
+{
+const T=[
+{id:"da-lat",img:"da-lat",alt:"Hồ Xuân Hương, Đà Lạt",cr:"Ryan Milani, CC BY-SA 2.0",src:"https://commons.wikimedia.org/wiki/File:The_lakein_Dalat_(16978657301).jpg",name:"Đà Lạt mộng mơ cho cả nhà",place:"Đà Lạt",days:"3 ngày 2 đêm",from:"TP.HCM",price:"2.690.000",kid:"75%",go:"Xe giường nằm",s:{sky:["#ffd9b8","#ffeedd"],h:["#8fb8a8","#5d9a83","#2f6e5a"],m:"pine"},
+it:[["Ngày 1","Đón khách, đi xe tới Đà Lạt, nhận phòng. Chiều dạo hồ Xuân Hương, tối chợ đêm."],["Ngày 2","Đồi chè Cầu Đất, vườn dâu cho bé tự hái, thác Datanla đi máng trượt."],["Ngày 3","Ga xe lửa cổ, mua đặc sản, trả phòng, về lại điểm đón."]]},
+{id:"phu-quoc",img:"phu-quoc",alt:"Bãi Sao, Phú Quốc",cr:"Trantuonglam, CC BY-SA 4.0",src:"https://commons.wikimedia.org/wiki/File:Bai-sao-phu-quoc-tuonglamphotos.jpg",name:"Phú Quốc biển xanh nghỉ dưỡng",place:"Phú Quốc",days:"4 ngày 3 đêm",from:"TP.HCM",price:"4.990.000",kid:"80%",go:"Máy bay",s:{sky:["#8fd3f4","#d9f3ff"],h:["#b9e0d0","#7cc4a8","#3f9b7b"],sea:1,m:"palm"},
+it:[["Ngày 1","Bay tới Phú Quốc, nhận phòng resort gần biển, tự do tắm biển."],["Ngày 2","Tàu đi câu cá, lặn ngắm san hô 3 đảo phía Nam, ăn trưa trên tàu."],["Ngày 3","Tự do nghỉ ngơi hoặc vui chơi công viên (vé tự túc). Tối ngắm hoàng hôn."],["Ngày 4","Chợ đặc sản, trả phòng, bay về."]]},
+{id:"ha-long",img:"ha-long",alt:"Du thuyền trên vịnh Hạ Long",cr:"Jakub Hałun, CC BY 4.0",src:"https://commons.wikimedia.org/wiki/File:View_of_sea_from_Titov_Island,_Ha_Long_Bay,_Vietnam,_20240128_1337_3732.jpg",name:"Hạ Long ngủ đêm trên du thuyền",place:"Hạ Long",days:"2 ngày 1 đêm",from:"Hà Nội",price:"3.290.000",kid:"70%",go:"Xe limousine",s:{sky:["#c7e6ef","#eef8fb"],h:["#a8cdd3","#6fa8b0","#3c7d86"],sea:1,m:"karst"},
+it:[["Ngày 1","Đón khách tại Hà Nội, tới Hạ Long, lên du thuyền, ăn trưa. Chiều chèo kayak, tắm biển, tối câu mực."],["Ngày 2","Tập thể dục trên boong, thăm hang Sửng Sốt, ăn trưa, về Hà Nội."]]},
+{id:"sa-pa",img:"sa-pa",alt:"Ruộng bậc thang Sa Pa",cr:"Christophe95, CC BY-SA 4.0",src:"https://commons.wikimedia.org/wiki/File:Rice_terraces_in_Sa_Pa_02.jpg",name:"Sa Pa ruộng bậc thang và mây",place:"Sa Pa",days:"3 ngày 2 đêm",from:"Hà Nội",price:"2.890.000",kid:"75%",go:"Xe giường nằm",s:{sky:["#dfe9f2","#f6f9fc"],h:["#b6c9b0","#7fa66e","#4c7d3c"],m:"terrace"},
+it:[["Ngày 1","Xe tới Sa Pa, nhận phòng, chiều đi bản Cát Cát nhẹ nhàng."],["Ngày 2","Lên Fansipan bằng cáp treo (vé tự chọn), chiều nhà thờ Đá, chợ Sa Pa."],["Ngày 3","Ngắm ruộng bậc thang Lao Chải, ăn trưa, về Hà Nội."]]},
+{id:"da-nang-hoi-an",img:"hoi-an",alt:"Phố cổ Hội An về đêm",cr:"Mig Gilbert, CC BY-SA 2.0",src:"https://commons.wikimedia.org/wiki/File:Lanterns_in_Hoi_An_(40542858941).jpg",name:"Đà Nẵng và phố cổ Hội An",place:"Đà Nẵng, Hội An",days:"4 ngày 3 đêm",from:"Hà Nội hoặc TP.HCM",price:"4.590.000",kid:"80%",go:"Máy bay",s:{sky:["#ffcf9e","#ffe9cf"],h:["#e6b98f","#c9875c","#8f5435"],m:"lantern"},
+it:[["Ngày 1","Bay tới Đà Nẵng, nhận phòng gần biển Mỹ Khê, tối xem cầu Rồng."],["Ngày 2","Bà Nà Hills cả ngày (vé cáp treo đã gồm)."],["Ngày 3","Rừng dừa Bảy Mẫu đi thuyền thúng, tối dạo phố cổ Hội An thả đèn hoa đăng."],["Ngày 4","Chùa Linh Ứng, mua đặc sản, bay về."]]},
+{id:"nha-trang",img:"nha-trang",alt:"Bãi biển Nha Trang",cr:"Quangpraha, CC0",src:"https://commons.wikimedia.org/wiki/File:Nha-trang-3039566.jpg",name:"Nha Trang 4 đảo vui chơi",place:"Nha Trang",days:"3 ngày 2 đêm",from:"TP.HCM",price:"2.990.000",kid:"75%",go:"Xe giường nằm",s:{sky:["#9fdcf0","#e3f6fc"],h:["#9fd0c9","#5fb0a6","#2d8378"],sea:1,m:"boat"},
+it:[["Ngày 1","Xe tới Nha Trang, nhận phòng, chiều tắm biển, tối chợ đêm."],["Ngày 2","Tàu đi 4 đảo: lặn ngắm san hô, tắm biển, tiệc nổi trên biển."],["Ngày 3","Tháp Bà Ponagar, tắm bùn khoáng (tự chọn), về lại điểm đón."]]}];
+const INC=["Xe hoặc vé máy bay khứ hồi theo chương trình","Khách sạn tiêu chuẩn 3 sao, 2 người/phòng","Các bữa ăn ghi trong lịch trình","Vé tham quan các điểm ghi trong lịch trình","Hướng dẫn viên suốt tuyến","Bảo hiểm du lịch theo quy định"];
+const EXC=["Thuế VAT (nếu cần xuất hóa đơn)","Phụ thu phòng đơn","Chi phí cá nhân, đồ uống ngoài bữa chính","Tiền tip hướng dẫn viên, tài xế","Vé các trò chơi tự chọn"];
+const CAN=["Hủy trước 15 ngày: phí 10% giá tour","Hủy từ 7 đến 14 ngày: phí 30% giá tour","Hủy từ 3 đến 6 ngày: phí 50% giá tour","Hủy trong vòng 2 ngày hoặc không đến: phí 100% giá tour","Vé máy bay đã xuất: theo điều kiện của hãng bay"];
+const P=[
+{id:"di-voi-con-nho",tag:"Gia đình",t:"Đi du lịch với con nhỏ: 10 món nên mang",b:["Mang đủ thuốc hạ sốt, men tiêu hóa, kem chống muỗi và kem chống nắng cho bé.","Chuẩn bị đồ ăn vặt quen thuộc cho những đoạn xe dài, thêm một bộ quần áo dự phòng trong túi xách tay.","Chọn tour có giờ nghỉ trưa và khách sạn gần điểm chơi để bé không quá mệt."]},
+{id:"chon-tour-dung",tag:"Kinh nghiệm",t:"Đọc gì trong chương trình tour trước khi đặt cọc",b:["Xem kỹ mục giá gồm và không gồm: VAT, phụ thu phòng đơn, vé trò chơi thường nằm ở phần không gồm.","Hỏi rõ chính sách hủy và đổi ngày, nhất là vào mùa cao điểm.","Kiểm tra tên công ty lữ hành và giấy phép, chuyển tiền vào tài khoản công ty, có hợp đồng."]},
+{id:"mua-dep-da-lat",tag:"Đà Lạt",t:"Đà Lạt mùa nào đẹp nhất?",b:["Tháng 12 đến tháng 3 trời khô, se lạnh, nhiều hoa, hợp đi cùng gia đình.","Tháng 5 đến tháng 10 là mùa mưa, mưa chiều nhiều nhưng giá phòng mềm hơn.","Dù mùa nào, nên mang áo ấm vì đêm Đà Lạt lạnh."]}];
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const card=t=>`<a class="card" href="#tour-${t.id}"><div class="art"><img class="ph" src="img/${t.img}.jpg" alt="${esc(t.alt)}" loading="lazy"></div><div class="in"><h3>${esc(t.name)}</h3><div class="meta"><span>${t.days}</span><span>Khởi hành ${t.from}</span><span>${t.go}</span></div><div class="price"><small>Giá từ </small>${t.price}đ</div><span class="go">Xem lịch trình →</span></div></a>`;
+$("#featured").innerHTML=T.slice(0,3).map(card).join("");
+$("#alltours").innerHTML=T.map(card).join("");
+const pc=p=>`<a class="post" href="#bai-${p.id}"><span>${p.tag}</span><h3>${esc(p.t)}</h3><p class="note">${esc(p.b[0])}</p></a>`;
+$("#postlist1").innerHTML=$("#postlist2").innerHTML=P.map(pc).join("");
+$("#ft").innerHTML=`<option value="">Chưa chọn, nhờ tư vấn</option>`+T.map(t=>`<option value="${t.id}">${esc(t.name)} (${t.days})</option>`).join("");
+const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join("");
+function detail(t){
+ $("#detail").innerHTML=`<div class="dhero"><img class="ph" src="img/${t.img}.jpg" alt="${esc(t.alt)}"></div><p class="cred">Ảnh: ${esc(t.alt)}, ${esc(t.cr)}, <a href="${t.src}">Wikimedia Commons</a></p><div class="band wrap"><div class="crumb"><a href="#tour">Tất cả tour</a> / ${esc(t.place)}</div><div class="detail"><div>
+ <h1>${esc(t.name)}</h1><div class="meta" style="font-size:16px;margin-bottom:20px"><span>${t.days}</span><span>Khởi hành ${t.from}</span><span>${t.go}</span><span>Tổ chức bởi Công ty TNHH Lữ hành Mẫu</span></div>
+ <h2>Lịch trình</h2><ol class="days">${t.it.map(([d,x])=>`<li><span class="n">${d}</span><span>${esc(x)}</span></li>`).join("")}</ol>
+ <div class="box"><h2>Giá gồm và không gồm</h2><div class="inc"><div><h3>Đã gồm</h3><ul>${li(INC)}</ul></div><div><h3>Chưa gồm</h3><ul>${li(EXC)}</ul></div></div></div>
+ <div class="box"><h2>Chính sách hủy tour</h2><ul>${li(CAN)}</ul><p class="note">Theo điều kiện của công ty lữ hành, ghi trong hợp đồng. Nội dung trên là ví dụ thường gặp.</p></div>
+ </div><aside class="side"><div class="price"><small>Giá từ </small>${t.price}đ</div><div class="note">Người lớn. Trẻ em 5–10 tuổi tính khoảng ${t.kid} giá người lớn. Giá mẫu.</div>
+ <a class="btn" href="#tu-van" data-pick="${t.id}">Đặt tư vấn tour này</a><a class="btn zalo" href="https://zalo.me/0900000000">Nhắn Zalo hỏi lịch</a><a class="btn alt" href="tel:0900000000">Gọi 0900 000 000</a>
+ <p class="note">Đặt cọc chuyển thẳng vào tài khoản công ty lữ hành theo hợp đồng.</p></aside></div></div>`;
+}
+function post(p){
+ $("#postview").innerHTML=`<div class="band wrap"><div class="crumb"><a href="#cam-nang">Cẩm nang</a> / ${p.tag}</div><article><h1>${esc(p.t)}</h1>${p.b.map(x=>`<p>${esc(x)}</p>`).join("")}<p class="note">Bài mẫu ngắn. Bài thật nên dài 600–1.000 chữ, có ảnh và gợi ý tour liên quan.</p><a class="btn" href="#tour">Xem tour phù hợp</a></article></div>`;
+}
+let pick="";
+document.addEventListener("click",e=>{const a=e.target.closest("[data-pick]");if(a)pick=a.dataset.pick});
+function route(){
+ const h=location.hash.slice(1)||"trang-chu";let v=h;
+ if(h.startsWith("tour-")){const t=T.find(x=>"tour-"+x.id==h);if(t){detail(t);v="chi-tiet"}else v="tour"}
+ else if(h.startsWith("bai-")){const p=P.find(x=>"bai-"+x.id==h);if(p){post(p);v="bai-viet"}else v="cam-nang"}
+ if(!document.querySelector(`[data-view="${v}"]`))v="trang-chu";
+ document.querySelectorAll("[data-view]").forEach(s=>s.classList.toggle("show",s.dataset.view==v));
+ const nv=v=="chi-tiet"?"tour":v=="bai-viet"?"cam-nang":v;
+ document.querySelectorAll(".nav nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+nv));
+ if(v=="tu-van"&&pick){$("#ft").value=pick;pick=""}
+ window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);route();
+$("#f").addEventListener("submit",e=>{
+ e.preventDefault();
+ const n=$("#fn").value.trim(),ph=$("#fp").value.replace(/\D/g,"");
+ if(!n){$("#fe").textContent="Vui lòng nhập họ tên.";$("#fn").focus();return}
+ if(!/^0\d{9}$/.test(ph)){$("#fe").textContent="Số điện thoại cần 10 chữ số, bắt đầu bằng 0.";$("#fp").focus();return}
+ $("#fe").textContent="";
+ const t=T.find(x=>x.id==$("#ft").value);
+ const msg=`Chào Tour Nhà Mình, mình là ${n} (${ph}).\nTour: ${t?t.name:"chưa chọn, nhờ tư vấn"}\nNgày đi: ${$("#fd").value||"chưa rõ"}\nSố người: ${$("#fa").value} người lớn, ${$("#fk").value} trẻ em\nNgân sách: ${$("#fb").value}\nGhi chú: ${$("#fm").value.trim()||"không"}`;
+ $("#okbox").innerHTML=`<div class="ok"><h3>Đã ghi nhận, cảm ơn ${esc(n)}!</h3><p>Trên website thật, yêu cầu này sẽ tự vào Google Sheets và người tư vấn gọi lại cho bạn. Muốn nhanh hơn, gửi luôn tin nhắn dưới đây qua Zalo:</p><pre id="msg"></pre><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" id="cp">Chép tin nhắn</button><a class="btn zalo" href="https://zalo.me/0900000000">Mở Zalo</a></div></div>`;
+ $("#msg").textContent=msg;
+ $("#cp").addEventListener("click",async ev=>{try{await navigator.clipboard.writeText(msg);ev.target.textContent="Đã chép"}catch(_){ev.target.textContent="Hãy bôi đen và chép tay"}});
+ $("#okbox").scrollIntoView({behavior:"smooth"});
+});
+}
+</script>
+</body>
+</html>
