@@ -238,3 +238,19 @@ EXTRA = {
         "tips": ["Xem dự báo thời tiết: đêm lạnh, ngày nắng thì dễ có mây.", "Không nên lên Tà Xùa vào ban đêm khi tự lái.", "Đi theo nhóm nhỏ, mang áo ấm và áo mưa.", "Tôn trọng phong tục người Mông, xin phép trước khi chụp ảnh người dân."]},
 }
 
+
+# Bài đăng mạng xã hội nhúng bằng công cụ nhúng chính thức (không tải ảnh về).
+# Mỗi mục: (nền tảng, link bài gốc, tên chủ bài). Nền tảng: "tiktok", "instagram", "facebook".
+# Thêm bài: dán link bài công khai vào đúng điểm đến. Chủ bài cho phép dùng ảnh gốc thì chuyển ảnh sang PLACE_IMG/CREDITS.
+EMBEDS = {
+    "ta-xua": [
+        ("tiktok", "https://www.tiktok.com/@flycam.taxua/video/7687467566096289045", "flycam.taxua"),
+        ("tiktok", "https://www.tiktok.com/@hieudulichvietnam/video/7715276162854866183", "hieudulichvietnam"),
+        ("tiktok", "https://www.tiktok.com/@homesworldtaxua/video/7712048362802957586", "homesworldtaxua"),
+    ],
+    "da-lat": [
+        ("tiktok", "https://www.tiktok.com/@vitamin.dalatt/video/7716833509914037525", "vitamin.dalatt"),
+        ("tiktok", "https://www.tiktok.com/@la.nhi.ne_._/video/7716793372387675412", "la.nhi.ne_._"),
+        ("tiktok", "https://www.tiktok.com/@anduybaygio/video/7630858763762666770", "anduybaygio"),
+    ],
+}

@@ -1,11 +1,12 @@
 """Tạo toàn bộ website tĩnh VietNamTravel từ src/data.py. Chạy: python3 src/build.py"""
 import json, os, sys, html
 from datetime import date
+from urllib.parse import quote
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
-from data import SITE, DEST, GEAR, POSTS, CREDITS, LINKS, KLOOK, AGODA, TRAVELOKA, shopee, EXTRA, PLACE_IMG
+from data import SITE, DEST, GEAR, POSTS, CREDITS, LINKS, KLOOK, AGODA, TRAVELOKA, shopee, EXTRA, PLACE_IMG, EMBEDS
 
 B, P, N = SITE["base"], SITE["path"], SITE["name"]
 e = lambda s: html.escape(str(s), quote=True)
@@ -59,6 +60,30 @@ def crumbs(items):
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, **({"item": B + p} if p else {})} for i, (n, p) in enumerate(items)]}
     return f'<nav class="crumb" aria-label="Đường dẫn">{vis}</nav>', ld
+
+
+def embeds(items, nm):
+    """Nhúng bài đăng mạng xã hội bằng mã nhúng chính thức, kèm tên và link về bài gốc."""
+    out, js = [], set()
+    for plat, url, who in items:
+        u, w = e(url), e(who)
+        if plat == "tiktok":
+            vid = url.rstrip("/").split("/")[-1]
+            out.append(f'<blockquote class="tiktok-embed" cite="{u}" data-video-id="{e(vid)}"><section><a href="{u}" rel="nofollow noopener" target="_blank">Xem video của @{w} trên TikTok</a></section></blockquote>')
+            js.add("https://www.tiktok.com/embed.js")
+        elif plat == "instagram":
+            out.append(f'<blockquote class="instagram-media" data-instgrm-permalink="{u}" data-instgrm-version="14"><a href="{u}" rel="nofollow noopener" target="_blank">Xem bài của @{w} trên Instagram</a></blockquote>')
+            js.add("https://www.instagram.com/embed.js")
+        elif plat == "facebook":
+            out.append(f'<iframe class="fb-embed" src="https://www.facebook.com/plugins/post.php?href={e(quote(url, safe=""))}&amp;width=500&amp;show_text=true" width="500" height="600" loading="lazy" title="Bài đăng Facebook của {w}" allow="encrypted-media; picture-in-picture; web-share"></iframe>')
+        else:
+            continue
+    if not out:
+        return ""
+    who = ", ".join(f'<a href="{e(u)}" rel="nofollow noopener" target="_blank">@{e(w)}</a>' for _, u, w in items)
+    return (f'<p>Hình ảnh và video {nm} mới nhất do người đi trước đăng công khai, hiển thị bằng công cụ nhúng chính thức của nền tảng. '
+            f'Bản quyền thuộc về chủ bài: {who}.</p><div class="social">{"".join(out)}</div>'
+            + "".join(f'<script async src="{s}"></script>' for s in sorted(js)))
 
 
 ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": B + "/#org", "name": N, "url": B + "/",
@@ -178,6 +203,7 @@ for d in DEST:
          ("o-dau", f"Nên ở đâu khi du lịch {nm}?", f'<p>{e(d["stay"])}</p><div class="aff"><a class="a" href="{e(link(d["slug"] + ":agoda", AGODA))}" {REL}>Xem khách sạn {nm} trên Agoda</a></div>'),
          ("dia-diem", f"Địa điểm du lịch {nm} nên đến", "".join(f"<h3>{i + 1}. {e(a)}</h3>" + (f'<figure class="place">{pic(PLACE_IMG[d["slug"]][i], CMAP[PLACE_IMG[d["slug"]][i]][0])}<figcaption>{e(CMAP[PLACE_IMG[d["slug"]][i]][0])}. Ảnh: <a href="{CMAP[PLACE_IMG[d["slug"]][i]][3]}" rel="nofollow noopener">Unsplash</a></figcaption></figure>' if PLACE_IMG[d["slug"]][i] else "") + f"<p>{e(b)}</p>" for i, (a, b) in enumerate(d["see"])) +
           f'<div class="aff"><a class="k" href="{e(link(d["slug"] + ":klook", KLOOK))}" {REL}>Đặt vé tham quan, tour {nm} trên Klook</a></div>'),
+         *([("mang-xa-hoi", f"Ảnh, video {nm} mới từ mạng xã hội", embeds(EMBEDS[d["slug"]], nm))] if EMBEDS.get(d["slug"]) else []),
          ("an-gi", f"Ăn gì khi du lịch {nm}?", '<ul class="eat">' + "".join(f"<li>{e(v)}</li>" for v in d["eat"]) + "</ul>"),
          ("lich-trinh", f"Gợi ý lịch trình du lịch {nm} tự túc", '<ol class="days">' + "".join(f'<li><span class="n">{a}</span><span>{e(b)}</span></li>' for a, b in x["plan"]) + "</ol>"),
          ("chi-phi", f"Chi phí du lịch {nm} gồm những gì?", "<ul>" + "".join(f"<li>{e(v)}</li>" for v in x["cost"]) + "</ul><p class=\"note\">Giá thay đổi theo mùa, hãy xem giá mới nhất trên các sàn trước khi đi.</p>"),
