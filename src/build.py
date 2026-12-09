@@ -5,7 +5,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
-from data import SITE, DEST, GEAR, POSTS, CREDITS, LINKS, KLOOK, AGODA, TRAVELOKA, shopee
+from data import SITE, DEST, GEAR, POSTS, CREDITS, LINKS, KLOOK, AGODA, TRAVELOKA, shopee, EXTRA
 
 B, P, N = SITE["base"], SITE["path"], SITE["name"]
 e = lambda s: html.escape(str(s), quote=True)
@@ -138,6 +138,7 @@ def article_ld(path, headline, desc, img, dt="2026-12-09"):
 dest_links = '<div class="dest">' + "".join(f'<a href="{P}/du-lich-{d["slug"]}/">Du lịch {e(d["name"])}</a>' for d in DEST) + "</div>"
 
 # ---------- Trang chủ ----------
+SEA = {"phu-quoc", "ha-long", "nha-trang", "da-nang-hoi-an"}
 home = f"""<section class="hero">
 <div class="band wrap top">
 <div><h1>Cẩm nang du lịch Việt Nam tự túc cho cả nhà</h1>
@@ -148,8 +149,9 @@ home = f"""<section class="hero">
 <div class="heroart">{pic("hero", "Vịnh Hạ Long nhìn từ trên cao, những đảo đá vôi và thuyền du lịch")}</div>
 {credit("hero")}
 </section>
-<section class="band wrap" id="diem-den"><h2>Điểm đến được yêu thích</h2>
-<div class="grid">{"".join(destcard(d) for d in DEST)}</div></section>
+<section class="band wrap" id="diem-den"><h2>Biển đảo</h2>
+<div class="grid">{"".join(destcard(d) for d in DEST if d["slug"] in SEA)}</div>
+<h2 style="margin-top:36px">Núi rừng và cao nguyên</h2><div class="grid">{"".join(destcard(d) for d in DEST if d["slug"] not in SEA)}</div></section>
 <section class="sand"><div class="band wrap"><h2>Đồ du lịch nên mang</h2><p class="intro">Những món nhỏ giúp chuyến đi nhẹ nhàng hơn, nhất là khi đi cùng trẻ nhỏ.</p>
 <div class="gear">{"".join(gearcard(g) for g in GEAR[:6])}</div>
 <p style="margin-top:18px"><a class="btn alt" href="{P}/do-du-lich/">Xem đủ {len(GEAR)} món</a></p></div></section>
@@ -161,30 +163,38 @@ page("/", f"{N}: cẩm nang du lịch Việt Nam tự túc",
                 {"@type": "ListItem", "position": i + 1, "url": f'{B}/du-lich-{d["slug"]}/', "name": f'Du lịch {d["name"]}'} for i, d in enumerate(DEST)]}],
      active="/")
 
-# ---------- Trang điểm đến ----------
+# ---------- Trang điểm đến (dàn bài theo các web top Google) ----------
+YEAR = date.today().year
+UPD = date.today().strftime("%d/%m/%Y")
 for d in DEST:
     path = f'/du-lich-{d["slug"]}/'
     nm = e(d["name"])
+    x = EXTRA[d["slug"]]
     cb, cld = crumbs([("Trang chủ", "/"), (f'Du lịch {d["name"]}', None)])
     posts = [p for p in POSTS if p["dest"] == d["slug"]]
-    secs = [("khi-nao", f"Đi {nm} mùa nào đẹp"), ("di-lai", "Đi lại"), ("o-dau", "Nên ở đâu"), ("choi-gi", "Chơi gì"), ("an-gi", "Ăn gì"), ("mang-gi", "Mang gì"), ("hoi-dap", "Hỏi đáp")]
-    toc = '<aside class="toc"><b>Trong bài</b>' + "".join(f'<a href="#{i}">{t}</a>' for i, t in secs) + aff_dest(d).replace('class="aff"', 'class="aff" style="flex-direction:column"') + "</aside>"
-    faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in d["faq"])
+    S = [("khi-nao", f"Nên đi du lịch {nm} vào thời gian nào?", f"<p>{e(d['when'])}</p>"),
+         ("cach-den", f"Đến {nm} bằng phương tiện gì?", f'<p>{e(d["go"])}</p><div class="aff"><a class="tv" href="{e(link(d["slug"] + ":traveloka", TRAVELOKA))}" {REL}>Tìm vé máy bay trên Traveloka</a></div>'),
+         ("di-chuyen", f"Di chuyển tại {nm}", f"<p>{e(x['move'])}</p>"),
+         ("o-dau", f"Nên ở đâu khi du lịch {nm}?", f'<p>{e(d["stay"])}</p><div class="aff"><a class="a" href="{e(link(d["slug"] + ":agoda", AGODA))}" {REL}>Xem khách sạn {nm} trên Agoda</a></div>'),
+         ("dia-diem", f"Địa điểm du lịch {nm} nên đến", "".join(f"<h3>{i + 1}. {e(a)}</h3><p>{e(b)}</p>" for i, (a, b) in enumerate(d["see"])) +
+          f'<div class="aff"><a class="k" href="{e(link(d["slug"] + ":klook", KLOOK))}" {REL}>Đặt vé tham quan, tour {nm} trên Klook</a></div>'),
+         ("an-gi", f"Ăn gì khi du lịch {nm}?", '<ul class="eat">' + "".join(f"<li>{e(v)}</li>" for v in d["eat"]) + "</ul>"),
+         ("lich-trinh", f"Gợi ý lịch trình du lịch {nm} tự túc", '<ol class="days">' + "".join(f'<li><span class="n">{a}</span><span>{e(b)}</span></li>' for a, b in x["plan"]) + "</ol>"),
+         ("chi-phi", f"Chi phí du lịch {nm} gồm những gì?", "<ul>" + "".join(f"<li>{e(v)}</li>" for v in x["cost"]) + "</ul><p class=\"note\">Giá thay đổi theo mùa, hãy xem giá mới nhất trên các sàn trước khi đi.</p>"),
+         ("meo", f"Mẹo hay khi du lịch {nm}", "<ul>" + "".join(f"<li>{e(v)}</li>" for v in x["tips"]) + "</ul>"),
+         ("mang-gi", f"Đi {nm} nên mang gì?", '<div class="gear">' + "".join(gearcard(GMAP[g]) for g in d["gear"]) + "</div>"),
+         ("hoi-dap", f"Hỏi đáp du lịch {nm}", "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in d["faq"]))]
+    toc = ('<aside class="toc"><b>Mục lục</b>' + "".join(f'<a href="#{i}">{n + 1}. {t}</a>' for n, (i, t, _) in enumerate(S)) +
+           aff_dest(d).replace('class="aff"', 'class="aff" style="flex-direction:column"') + "</aside>")
+    secs = "".join(f'<section id="{i}"{" class=faq" if i == "hoi-dap" else ""}><h2>{n + 1}. {t}</h2>{c}</section>' for n, (i, t, c) in enumerate(S))
+    h1 = f"Kinh nghiệm du lịch {nm} tự túc từ A đến Z cho người đi lần đầu"
     body = (f'<div class="dhero">{pic(d["img"], CMAP[d["img"]][0], big=True, eager=True)}</div>{credit(d["img"])}'
-            f'<div class="band wrap">{cb}<h1>Du lịch {nm} tự túc: đi đâu, ở đâu, ăn gì</h1>{DISC}'
-            f'<div class="guide"><article><p class="intro">{e(d["intro"])}</p>'
-            f'<section id="khi-nao"><h2>Đi {nm} mùa nào đẹp?</h2><p>{e(d["when"])}</p></section>'
-            f'<section id="di-lai"><h2>Đi {nm} bằng gì?</h2><p>{e(d["go"])}</p><div class="aff"><a class="tv" href="{e(link(d["slug"] + ":traveloka", TRAVELOKA))}" {REL}>Tìm vé máy bay trên Traveloka</a></div></section>'
-            f'<section id="o-dau"><h2>Nên ở đâu khi đi {nm}?</h2><p>{e(d["stay"])}</p><div class="aff"><a class="a" href="{e(link(d["slug"] + ":agoda", AGODA))}" {REL}>Xem khách sạn {nm} trên Agoda</a></div></section>'
-            f'<section id="choi-gi"><h2>{nm} có gì chơi?</h2><ul class="see">' + "".join(f"<li><b>{e(a)}</b>{e(b)}</li>" for a, b in d["see"]) +
-            f'</ul><div class="aff"><a class="k" href="{e(link(d["slug"] + ":klook", KLOOK))}" {REL}>Đặt vé tham quan, tour {nm} trên Klook</a></div></section>'
-            f'<section id="an-gi"><h2>Ăn gì ở {nm}?</h2><ul class="eat">' + "".join(f"<li>{e(x)}</li>" for x in d["eat"]) + '</ul></section>'
-            f'<section id="mang-gi"><h2>Đi {nm} nên mang gì?</h2><div class="gear">' + "".join(gearcard(GMAP[g]) for g in d["gear"]) + '</div></section>'
-            f'<section id="hoi-dap" class="faq"><h2>Hỏi đáp du lịch {nm}</h2>{faq}</section>'
-            + (f'<section><h2>Đọc thêm</h2><div class="posts">{"".join(postcard(p) for p in posts)}</div></section>' if posts else "") +
+            f'<div class="band wrap">{cb}<h1>{h1}</h1><p class="note">Người viết: {N} · Cập nhật {UPD}</p>{DISC}'
+            f'<div class="guide"><article><p class="intro">{e(d["intro"])}</p>{secs}'
+            + (f'<section><h2>Bài viết liên quan</h2><div class="posts">{"".join(postcard(p) for p in posts)}</div></section>' if posts else "") +
             f'</article>{toc}</div><h2>Điểm đến khác</h2>{dest_links}</div>')
-    page(path, f'Du lịch {d["name"]} tự túc: kinh nghiệm đi, ở, ăn, chơi | {N}', d["desc"], body,
-         [cld, article_ld(path, f'Du lịch {d["name"]} tự túc: đi đâu, ở đâu, ăn gì', d["desc"], d["img"])], og_img=d["img"], og_type="article")
+    page(path, f'Kinh nghiệm du lịch {d["name"]} tự túc {YEAR} từ A–Z | {N}', d["desc"], body,
+         [cld, article_ld(path, h1.replace("&amp;", "&"), d["desc"], d["img"])], og_img=d["img"], og_type="article")
 
 # ---------- Đồ du lịch ----------
 cb, cld = crumbs([("Trang chủ", "/"), ("Đồ du lịch", None)])

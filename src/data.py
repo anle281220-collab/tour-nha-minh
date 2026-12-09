@@ -140,3 +140,38 @@ CREDITS = [
     ("Phố cổ Hội An về đêm", "Mig Gilbert", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Lanterns_in_Hoi_An_(40542858941).jpg", "hoi-an"),
     ("Bãi biển Nha Trang", "Quangpraha", "CC0", "https://commons.wikimedia.org/wiki/File:Nha-trang-3039566.jpg", "nha-trang"),
 ]
+
+# Phần mở rộng cho bài cẩm nang (theo dàn bài các web top Google):
+# move = đi lại tại chỗ, cost = các khoản chi chính, plan = lịch trình gợi ý, tips = mẹo
+EXTRA = {
+    "da-lat": {
+        "move": "Trung tâm Đà Lạt nhỏ, đi bộ quanh hồ Xuân Hương và chợ được. Đi xa hơn như Cầu Đất, Datanla thì thuê xe máy hoặc gọi xe công nghệ. Đường đèo dốc, người chưa quen nên đi ô tô.",
+        "cost": ["Vé xe hoặc vé máy bay: khoản lớn nhất, đặt sớm 3–4 tuần thường rẻ hơn", "Khách sạn, homestay: rẻ hơn vào ngày thường và mùa mưa", "Ăn uống: món địa phương ở chợ và quán nhỏ rất dễ chịu", "Vé tham quan: thác, vườn hoa, khu du lịch thu vé riêng từng nơi"],
+        "plan": [("Ngày 1", "Tới Đà Lạt, nhận phòng. Chiều dạo hồ Xuân Hương, tối ăn bánh tráng nướng ở chợ đêm."), ("Ngày 2", "Sáng sớm đi đồi chè Cầu Đất ngắm bình minh, chiều thác Datanla và vườn dâu."), ("Ngày 3", "Ga Đà Lạt, mua đặc sản ở chợ, trả phòng.")],
+        "tips": ["Tránh cuối tuần và lễ Tết nếu muốn phòng rẻ và ít đông.", "Luôn mang áo mưa mỏng vì mưa chiều đến nhanh.", "Đặt phòng có lò sưởi hoặc chăn dày khi đi mùa lạnh.", "Hỏi giá trước khi ăn ở khu chợ đêm."]},
+    "phu-quoc": {
+        "move": "Phú Quốc rộng, các bãi biển cách xa nhau. Thuê xe máy là tiện nhất cho người quen lái; gia đình có trẻ nhỏ nên gọi xe công nghệ hoặc thuê xe có tài xế theo ngày.",
+        "cost": ["Vé máy bay: thay đổi nhiều theo mùa, mùa khô và dịp lễ đắt hơn", "Resort, khách sạn: ở Dương Đông thường rẻ hơn khu phía Nam", "Tour đảo và cáp treo: nên đặt trước online để có giá tốt", "Ăn hải sản: hỏi giá theo ký trước khi chọn"],
+        "plan": [("Ngày 1", "Bay tới đảo, nhận phòng, chiều tắm biển, tối chợ đêm Phú Quốc."), ("Ngày 2", "Tour tàu lặn ngắm san hô các đảo phía Nam, chiều cáp treo Hòn Thơm."), ("Ngày 3", "Sáng bãi Sao, chiều ngắm hoàng hôn ở bờ Tây."), ("Ngày 4", "Mua đặc sản, trả phòng, ra sân bay.")],
+        "tips": ["Mùa mưa nên hỏi kỹ lịch tàu vì có ngày tàu không chạy.", "Mang kem chống nắng chống nước và nón rộng vành.", "Đặt tour đảo có đón trả tại khách sạn để đỡ tự lái xa.", "Giữ giấy tờ trong túi chống nước khi đi tàu."]},
+    "ha-long": {
+        "move": "Ở Bãi Cháy có thể đi bộ, xe điện hoặc taxi. Ra vịnh bắt buộc đi tàu từ cảng; nếu đi du thuyền ngủ đêm, nhiều hãng có xe đón từ Hà Nội.",
+        "cost": ["Du thuyền ngủ đêm: khoản lớn nhất, giá theo hạng tàu và loại phòng", "Xe từ Hà Nội: limousine đắt hơn xe khách nhưng đón tận nơi", "Vé tham quan vịnh và hang: thường đã gồm trong giá tàu, nên hỏi lại", "Ăn hải sản ở Bãi Cháy: hỏi giá trước"],
+        "plan": [("Ngày 1", "Đi từ Hà Nội, lên du thuyền buổi trưa, chiều chèo kayak, tắm biển đảo Ti Tốp, tối câu mực."), ("Ngày 2", "Bình minh trên boong, thăm hang Sửng Sốt, trả phòng, chiều đi cáp treo Nữ Hoàng hoặc về Hà Nội.")],
+        "tips": ["Chọn du thuyền có nhiều đánh giá kèm ảnh thật gần đây.", "Mang thuốc chống say sóng nếu dễ say.", "Mùa đông nên mang áo khoác gió vì trên boong lạnh.", "Hỏi rõ đồ uống trên tàu có tính phí riêng không."]},
+    "sa-pa": {
+        "move": "Trung tâm thị xã đi bộ được. Vào các bản Cát Cát, Lao Chải, Tả Van nên thuê xe máy có người chở hoặc taxi vì đường dốc.",
+        "cost": ["Xe từ Hà Nội: xe giường nằm rẻ, limousine thoải mái hơn", "Khách sạn trung tâm và homestay bản: giá đa dạng", "Vé cáp treo Fansipan: là khoản tham quan đắt nhất", "Ăn uống: thắng cố, đồ nướng giá vừa phải"],
+        "plan": [("Ngày 1", "Tới Sa Pa, nhận phòng, chiều đi bộ xuống bản Cát Cát."), ("Ngày 2", "Sáng cáp treo Fansipan, chiều dạo nhà thờ Đá, tối chợ đêm."), ("Ngày 3", "Đi Lao Chải – Tả Van ngắm ruộng bậc thang, chiều về Hà Nội.")],
+        "tips": ["Đi Fansipan buổi sáng sớm để tránh mây che.", "Mang giày đế bám vì đường bản làng trơn khi mưa.", "Mùa đông mang đủ áo ấm, găng tay.", "Mua đồ thổ cẩm nên mặc cả nhẹ nhàng."]},
+    "da-nang-hoi-an": {
+        "move": "Đà Nẵng có xe công nghệ, taxi phổ biến. Đi Hội An mất khoảng 45 phút bằng ô tô. Trong phố cổ Hội An chủ yếu đi bộ hoặc đạp xe.",
+        "cost": ["Vé máy bay tới Đà Nẵng: đặt sớm để có giá tốt", "Khách sạn ven biển Đà Nẵng và gần phố cổ Hội An", "Vé Bà Nà Hills: khoản tham quan đắt nhất chuyến", "Vé tham quan phố cổ Hội An và thuyền thúng rừng dừa"],
+        "plan": [("Ngày 1", "Tới Đà Nẵng, tắm biển Mỹ Khê, tối xem cầu Rồng."), ("Ngày 2", "Cả ngày Bà Nà Hills."), ("Ngày 3", "Sáng Ngũ Hành Sơn, chiều đi Hội An, rừng dừa Bảy Mẫu, tối phố cổ thả đèn hoa đăng."), ("Ngày 4", "Sáng dạo Hội An, ăn cao lầu, về Đà Nẵng ra sân bay.")],
+        "tips": ["Đi Bà Nà ngày thường để bớt đông.", "Phố cổ Hội An đẹp nhất sau 18 giờ khi lên đèn.", "Tháng 10–11 theo dõi tin bão trước khi đặt.", "Mang nón và kem chống nắng vì miền Trung nắng gắt."]},
+    "nha-trang": {
+        "move": "Đường Trần Phú ven biển đi bộ được. Đi các điểm xa như tháp Bà, khu tắm bùn thì gọi xe công nghệ. Ra đảo đi tàu từ cảng.",
+        "cost": ["Vé máy bay, tàu hỏa hoặc xe giường nằm", "Khách sạn đường Trần Phú: view biển đắt hơn", "Tour 4 đảo và vé VinWonders", "Ăn hải sản và bún chả cá"],
+        "plan": [("Ngày 1", "Tới Nha Trang, tắm biển, tối dạo chợ đêm."), ("Ngày 2", "Tour 4 đảo lặn ngắm san hô."), ("Ngày 3", "Sáng tháp Bà Ponagar, tắm bùn khoáng, chiều về.")],
+        "tips": ["Đi tour đảo vào mùa biển êm từ tháng 1 đến tháng 8.", "Sân bay Cam Ranh khá xa, đặt xe đón trước.", "Mang kính bơi riêng để lặn ngắm san hô.", "Hỏi giá hải sản trước khi gọi món."]},
+}
