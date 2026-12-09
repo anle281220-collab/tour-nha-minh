@@ -1,111 +1,134 @@
-# Dữ liệu website. Sửa ở đây rồi chạy: python3 src/build.py
-# Giá, công ty lữ hành, số điện thoại hiện là THÔNG TIN MẪU.
+# Dữ liệu website VietNamTravel. Sửa ở đây rồi chạy: python3 src/build.py
+# LINK AFFILIATE: hiện là link TẠM tới trang chủ / trang tìm kiếm của từng sàn.
+# Khi có link affiliate thật, thay vào dict LINKS bên dưới (theo đúng tên khóa).
 
 SITE = {
-    "name": "Tour Nhà Mình",
+    "name": "VietNamTravel",
     "base": "https://anle281220-collab.github.io/tour-nha-minh",  # đổi khi có tên miền riêng
     "path": "/tour-nha-minh",  # đổi thành "" khi có tên miền riêng
-    "phone": "0900000000",
-    "phone_show": "0900 000 000",
-    "zalo": "https://zalo.me/0900000000",
-    "facebook": "facebook.com/tournhaminh",
-    "partner": "Công ty TNHH Lữ hành Mẫu",
-    "license": "00-000/GP",
-    "tax": "0000000000",
-    "address": "123 Đường Mẫu, Quận Mẫu",
+    "email": "lienhe@vietnamtravel.example",  # thay bằng email thật
+    "facebook": "https://www.facebook.com/",  # thay bằng fanpage thật
 }
 
-# Điểm đến: mỗi điểm có một trang /du-lich-<slug>/
+def shopee(q):
+    from urllib.parse import quote
+    return "https://shopee.vn/search?keyword=" + quote(q)
+
+# Link mặc định theo sàn. Thay bằng link affiliate thật.
+KLOOK = "https://www.klook.com/vi/"
+AGODA = "https://www.agoda.com/vi-vn/"
+TRAVELOKA = "https://www.traveloka.com/vi-vn/"
+
+# Link riêng cho từng mục (ghi đè link mặc định). Ví dụ: LINKS["da-lat:agoda"] = "https://..."
+LINKS = {}
+
 DEST = [
     {"slug": "da-lat", "name": "Đà Lạt", "img": "da-lat",
-     "desc": "Tour du lịch Đà Lạt trọn gói cho gia đình: hồ Xuân Hương, đồi chè Cầu Đất, vườn dâu, thác Datanla. Khởi hành TP.HCM, tư vấn miễn phí qua Zalo.",
-     "intro": ["Đà Lạt nằm trên cao nguyên Lâm Viên, cao khoảng 1.500 m so với mực nước biển, nên khí hậu mát quanh năm. Thành phố có hồ Xuân Hương ở trung tâm, rừng thông, đồi chè và nhiều vườn hoa, vườn dâu cho trẻ em tự tay hái.",
-               "Đà Lạt hợp với gia đình có con nhỏ vì đường đi không quá xa từ TP.HCM, nhiều điểm chơi ngoài trời và nhịp sống chậm."],
-     "faq": [("Đi Đà Lạt mùa nào đẹp?", "Từ tháng 12 đến tháng 3 trời khô, se lạnh và nhiều hoa. Tháng 5 đến tháng 10 là mùa mưa, thường mưa chiều."),
-             ("Đi Đà Lạt với trẻ nhỏ cần mang gì?", "Áo ấm vì đêm lạnh, kem chống muỗi, thuốc say xe cho chặng đèo và một bộ quần áo dự phòng.")]},
+     "desc": "Kinh nghiệm du lịch Đà Lạt tự túc: mùa đẹp nhất, cách đi, nên ở khu nào, chơi gì, ăn gì. Gợi ý đặt khách sạn và vé tham quan Đà Lạt giá tốt.",
+     "intro": "Đà Lạt nằm trên cao nguyên Lâm Viên, cao khoảng 1.500 m nên mát quanh năm. Thành phố có hồ Xuân Hương ở trung tâm, rừng thông, đồi chè và vườn dâu, hợp cả cặp đôi lẫn gia đình có con nhỏ.",
+     "when": "Từ tháng 12 đến tháng 3 trời khô, se lạnh và nhiều hoa. Tháng 5 đến tháng 10 là mùa mưa, thường mưa chiều nhưng giá phòng mềm hơn.",
+     "go": "Từ TP.HCM có xe giường nằm chạy khoảng 7–8 tiếng. Đi máy bay thì hạ cánh ở sân bay Liên Khương, cách trung tâm khoảng 30 km.",
+     "stay": "Ở quanh hồ Xuân Hương và chợ Đà Lạt để đi bộ ra chợ đêm. Muốn yên tĩnh, ngắm đồi thông thì chọn homestay ở ngoại ô.",
+     "see": [("Hồ Xuân Hương", "Đạp xe hoặc đi bộ quanh hồ buổi sáng."), ("Đồi chè Cầu Đất", "Đồi chè xanh và cánh đồng điện gió, đẹp nhất lúc bình minh."),
+             ("Thác Datanla", "Có máng trượt xuyên rừng, trẻ em rất thích."), ("Vườn dâu", "Cho bé tự hái dâu tại vườn."), ("Ga Đà Lạt", "Nhà ga cổ để chụp ảnh và đi tàu ngắn.")],
+     "eat": ["Bánh căn", "Bánh tráng nướng", "Lẩu gà lá é", "Sữa đậu nành nóng", "Kem bơ"],
+     "faq": [("Đi Đà Lạt mấy ngày là đủ?", "3 ngày 2 đêm đủ đi các điểm chính. Thêm một ngày nếu muốn đi Cầu Đất và săn mây."),
+             ("Đi Đà Lạt với trẻ nhỏ cần mang gì?", "Áo ấm vì đêm lạnh, kem chống muỗi, thuốc say xe cho chặng đèo và một bộ quần áo dự phòng.")],
+     "gear": ["ao-am", "thuoc-say-xe", "sac-du-phong"]},
     {"slug": "phu-quoc", "name": "Phú Quốc", "img": "phu-quoc",
-     "desc": "Tour du lịch Phú Quốc trọn gói 4 ngày 3 đêm: resort gần biển, lặn ngắm san hô 3 đảo, ngắm hoàng hôn. Bay từ TP.HCM, giá tốt cho gia đình.",
-     "intro": ["Phú Quốc là đảo lớn nhất Việt Nam, nổi tiếng với bãi Sao cát trắng, nước biển trong và các đảo nhỏ phía Nam để lặn ngắm san hô.",
-               "Tour Phú Quốc hợp với gia đình muốn nghỉ dưỡng: lịch trình nhẹ, có ngày tự do tắm biển và nghỉ ở resort."],
-     "faq": [("Phú Quốc đẹp nhất vào tháng mấy?", "Mùa khô từ tháng 11 đến tháng 4 biển êm, trời nắng, hợp tắm biển và đi tàu ra đảo."),
-             ("Trẻ em có đi tàu lặn san hô được không?", "Được, tàu có áo phao cho trẻ. Bé nhỏ có thể ngắm san hô bằng kính ở chỗ nước nông cùng bố mẹ.")]},
+     "desc": "Kinh nghiệm du lịch Phú Quốc tự túc: mùa biển đẹp, cách di chuyển, nên ở Dương Đông hay phía Nam, lặn san hô, cáp treo, món ngon. Gợi ý đặt resort giá tốt.",
+     "intro": "Phú Quốc là đảo lớn nhất Việt Nam, nổi tiếng với bãi Sao cát trắng, nước biển trong và cụm đảo phía Nam để lặn ngắm san hô. Đây là điểm nghỉ dưỡng biển hợp cho gia đình.",
+     "when": "Mùa khô từ tháng 11 đến tháng 4 biển êm, trời nắng. Từ tháng 5 đến tháng 10 có mưa và sóng lớn hơn ở bờ Tây.",
+     "go": "Có chuyến bay thẳng từ Hà Nội và TP.HCM tới sân bay Phú Quốc. Trên đảo nên thuê xe máy hoặc gọi xe công nghệ.",
+     "stay": "Dương Đông gần chợ đêm và nhiều quán ăn. Muốn yên tĩnh, gần bãi Sao và cáp treo Hòn Thơm thì ở phía Nam quanh An Thới.",
+     "see": [("Bãi Sao", "Bãi cát trắng mịn, nước nông, hợp cho trẻ."), ("Cáp treo Hòn Thơm", "Cáp treo vượt biển ra đảo Hòn Thơm."),
+             ("Lặn ngắm san hô An Thới", "Tour tàu đi 3–4 đảo phía Nam, có áo phao."), ("Chợ đêm Phú Quốc", "Ăn hải sản và mua đặc sản."), ("Ngắm hoàng hôn", "Bờ Tây đảo có hoàng hôn trên biển rất đẹp.")],
+     "eat": ["Gỏi cá trích", "Bún quậy", "Nhum nướng mỡ hành", "Ghẹ Hàm Ninh"],
+     "faq": [("Phú Quốc nên đi mấy ngày?", "4 ngày 3 đêm là vừa: một ngày đi tour đảo, một ngày cáp treo, còn lại tắm biển, nghỉ ngơi."),
+             ("Trẻ em đi tàu lặn san hô được không?", "Được, tàu có áo phao. Bé nhỏ có thể ngắm san hô bằng kính ở chỗ nước nông cùng bố mẹ.")],
+     "gear": ["kem-chong-nang", "ao-phao-tre-em", "tui-chong-nuoc"]},
     {"slug": "ha-long", "name": "Hạ Long", "img": "ha-long",
-     "desc": "Tour du lịch Hạ Long ngủ đêm trên du thuyền 2 ngày 1 đêm: chèo kayak, câu mực đêm, thăm hang Sửng Sốt. Đón khách tại Hà Nội bằng xe limousine.",
-     "intro": ["Vịnh Hạ Long ở Quảng Ninh là Di sản thiên nhiên thế giới được UNESCO công nhận, với gần 2.000 hòn đảo đá vôi lớn nhỏ.",
-               "Ngủ một đêm trên du thuyền là cách trọn vẹn nhất để ngắm vịnh lúc hoàng hôn và sáng sớm, lại không phải di chuyển nhiều."],
-     "faq": [("Đi Hạ Long mùa nào đẹp?", "Từ tháng 4 đến tháng 10 trời nắng, hợp tắm biển và chèo kayak. Mùa đông mát hơn nhưng có thể có sương mù."),
-             ("Trẻ em ngủ trên du thuyền có an toàn không?", "Du thuyền có lan can, áo phao và nhân viên trực đêm. Nên chọn phòng có cửa sổ thay vì ban công nếu bé còn nhỏ.")]},
+     "desc": "Kinh nghiệm du lịch Hạ Long: nên đi du thuyền ngủ đêm hay đi trong ngày, chèo kayak, hang Sửng Sốt, đảo Ti Tốp, ở Bãi Cháy, món ngon. Gợi ý đặt du thuyền giá tốt.",
+     "intro": "Vịnh Hạ Long ở Quảng Ninh là Di sản thiên nhiên thế giới được UNESCO công nhận, với gần 2.000 đảo đá vôi. Ngủ một đêm trên du thuyền là cách trọn vẹn nhất để ngắm vịnh.",
+     "when": "Từ tháng 4 đến tháng 10 trời nắng, hợp tắm biển và chèo kayak. Mùa đông mát hơn nhưng có thể có sương mù.",
+     "go": "Từ Hà Nội đi cao tốc khoảng 2,5–3 tiếng, nhiều xe limousine đón tận nơi. Đi máy bay thì hạ cánh ở sân bay Vân Đồn.",
+     "stay": "Bãi Cháy có nhiều khách sạn, gần cảng tàu du lịch. Nếu đi du thuyền ngủ đêm thì không cần đặt khách sạn đêm đó.",
+     "see": [("Du thuyền ngủ đêm", "Ngắm hoàng hôn và bình minh trên vịnh."), ("Chèo kayak", "Chèo qua hang và làng chài."),
+             ("Hang Sửng Sốt", "Một trong những hang lớn và đẹp nhất vịnh."), ("Đảo Ti Tốp", "Leo lên đỉnh ngắm toàn cảnh vịnh."), ("Cáp treo Nữ Hoàng", "Ngắm vịnh từ trên cao ở Bãi Cháy.")],
+     "eat": ["Chả mực Hạ Long", "Bánh cuốn chả mực", "Sá sùng", "Hải sản tươi"],
+     "faq": [("Nên đi du thuyền 1 ngày hay ngủ đêm?", "Ngủ đêm đáng tiền hơn vì có thêm hoàng hôn, câu mực đêm và bình minh trên vịnh."),
+             ("Trẻ em ngủ trên du thuyền có an toàn không?", "Du thuyền có lan can, áo phao và nhân viên trực đêm. Nên chọn phòng có cửa sổ thay vì ban công nếu bé còn nhỏ.")],
+     "gear": ["thuoc-say-xe", "tui-chong-nuoc", "kem-chong-nang"]},
     {"slug": "sa-pa", "name": "Sa Pa", "img": "sa-pa",
-     "desc": "Tour du lịch Sa Pa 3 ngày 2 đêm từ Hà Nội: bản Cát Cát, cáp treo Fansipan, ruộng bậc thang Lao Chải. Xe giường nằm, giá trọn gói.",
-     "intro": ["Sa Pa thuộc Lào Cai, nổi tiếng với ruộng bậc thang, các bản làng của người H'Mông, Dao và đỉnh Fansipan cao 3.143 m.",
-               "Từ Hà Nội đi Sa Pa bằng cao tốc mất khoảng 5–6 tiếng, đủ gần cho một chuyến 3 ngày 2 đêm."],
-     "faq": [("Ruộng bậc thang Sa Pa đẹp nhất khi nào?", "Tháng 5–6 là mùa nước đổ, tháng 9 là mùa lúa chín vàng."),
-             ("Lên Fansipan có cần leo bộ không?", "Không, có cáp treo lên gần đỉnh, chỉ còn đoạn bậc thang ngắn.")]},
+     "desc": "Kinh nghiệm du lịch Sa Pa tự túc: mùa lúa đẹp nhất, cách đi từ Hà Nội, cáp treo Fansipan, bản Cát Cát, Tả Van, món ngon. Gợi ý đặt khách sạn và vé cáp treo.",
+     "intro": "Sa Pa ở Lào Cai nổi tiếng với ruộng bậc thang, bản làng của người H'Mông, Dao và đỉnh Fansipan cao 3.143 m. Trời mát quanh năm, mùa đông có thể rất lạnh.",
+     "when": "Tháng 5–6 là mùa nước đổ, tháng 9 lúa chín vàng. Tháng 12–1 lạnh, có năm có băng tuyết trên đỉnh Fansipan.",
+     "go": "Từ Hà Nội đi xe giường nằm hoặc limousine theo cao tốc khoảng 5–6 tiếng. Có thể đi tàu hỏa đêm tới Lào Cai rồi đi xe lên Sa Pa.",
+     "stay": "Ở trung tâm gần nhà thờ Đá để tiện đi lại, ăn uống. Muốn trải nghiệm bản làng thì ở homestay Tả Van hoặc Lao Chải.",
+     "see": [("Cáp treo Fansipan", "Lên gần đỉnh núi cao nhất Đông Dương."), ("Bản Cát Cát", "Bản người H'Mông gần trung tâm, đi bộ được."),
+             ("Lao Chải – Tả Van", "Thung lũng ruộng bậc thang đẹp nhất Sa Pa."), ("Nhà thờ Đá", "Biểu tượng của thị xã, đẹp về đêm."), ("Đèo Ô Quy Hồ", "Một trong những con đèo đẹp nhất miền Bắc.")],
+     "eat": ["Thắng cố", "Cá hồi Sa Pa", "Lợn cắp nách", "Đồ nướng chợ đêm"],
+     "faq": [("Đi Sa Pa mấy ngày?", "3 ngày 2 đêm là vừa: một ngày Fansipan, một ngày đi bản và ruộng bậc thang."),
+             ("Lên Fansipan có phải leo bộ không?", "Không, có cáp treo lên gần đỉnh, chỉ còn một đoạn bậc thang ngắn.")],
+     "gear": ["ao-am", "giay-di-bo", "sac-du-phong"]},
     {"slug": "da-nang-hoi-an", "name": "Đà Nẵng – Hội An", "img": "hoi-an",
-     "desc": "Tour du lịch Đà Nẵng – Hội An 4 ngày 3 đêm: biển Mỹ Khê, Bà Nà Hills, rừng dừa Bảy Mẫu, phố cổ Hội An về đêm. Bay từ Hà Nội hoặc TP.HCM.",
-     "intro": ["Đà Nẵng có biển Mỹ Khê dài, Bà Nà Hills và cầu Rồng. Cách đó khoảng 30 km là phố cổ Hội An, Di sản văn hóa thế giới, đẹp nhất khi lên đèn lồng buổi tối.",
-               "Gộp hai nơi trong một chuyến giúp cả nhà vừa tắm biển vừa dạo phố cổ mà không phải đổi chuyến bay."],
-     "faq": [("Đi Đà Nẵng – Hội An mùa nào đẹp?", "Từ tháng 2 đến tháng 8 ít mưa, nắng đẹp. Tháng 10–11 là mùa mưa bão miền Trung."),
-             ("Phố cổ Hội An có thu vé không?", "Có vé tham quan phố cổ. Trong tour, vé các điểm ghi trong lịch trình đã gồm trong giá.")]},
+     "desc": "Kinh nghiệm du lịch Đà Nẵng – Hội An tự túc: mùa đẹp, biển Mỹ Khê, Bà Nà Hills, phố cổ Hội An, rừng dừa Bảy Mẫu, mì Quảng, cao lầu. Gợi ý đặt khách sạn và vé Bà Nà.",
+     "intro": "Đà Nẵng có biển Mỹ Khê dài, Bà Nà Hills và cầu Rồng. Cách khoảng 30 km là phố cổ Hội An, Di sản văn hóa thế giới, đẹp nhất khi lên đèn lồng buổi tối. Gộp hai nơi trong một chuyến là hợp lý nhất.",
+     "when": "Từ tháng 2 đến tháng 8 ít mưa, nắng đẹp. Tháng 10–11 là mùa mưa bão miền Trung, Hội An có thể ngập.",
+     "go": "Bay thẳng tới sân bay Đà Nẵng từ nhiều tỉnh. Từ Đà Nẵng đi Hội An bằng taxi, xe công nghệ hoặc xe buýt khoảng 45 phút.",
+     "stay": "Ở Đà Nẵng chọn khách sạn ven biển Mỹ Khê. Ở Hội An chọn gần phố cổ để đi bộ, hoặc gần biển An Bàng cho yên tĩnh.",
+     "see": [("Biển Mỹ Khê", "Bãi biển dài ngay trong thành phố."), ("Bà Nà Hills", "Cáp treo, Cầu Vàng và khu vui chơi trên núi."),
+             ("Phố cổ Hội An", "Đi bộ, thả đèn hoa đăng trên sông Hoài buổi tối."), ("Rừng dừa Bảy Mẫu", "Đi thuyền thúng trong rừng dừa nước."), ("Ngũ Hành Sơn", "Núi đá vôi có chùa và hang động.")],
+     "eat": ["Mì Quảng", "Bánh xèo", "Cao lầu", "Cơm gà Hội An", "Bánh mì Hội An"],
+     "faq": [("Nên ở Đà Nẵng hay Hội An?", "Đi 4 ngày thì ở Đà Nẵng 2 đêm, Hội An 1 đêm để kịp ngắm phố cổ về đêm."),
+             ("Phố cổ Hội An có thu vé không?", "Có vé tham quan phố cổ, mua ở các chốt vào phố.")],
+     "gear": ["kem-chong-nang", "vali-xach-tay", "sac-du-phong"]},
     {"slug": "nha-trang", "name": "Nha Trang", "img": "nha-trang",
-     "desc": "Tour du lịch Nha Trang 3 ngày 2 đêm: tàu đi 4 đảo lặn ngắm san hô, tháp Bà Ponagar, tắm bùn khoáng. Khởi hành TP.HCM, xe giường nằm.",
-     "intro": ["Nha Trang ở Khánh Hòa có vịnh biển đẹp, bãi tắm ngay trung tâm thành phố và nhiều đảo nhỏ để đi tàu, lặn ngắm san hô.",
-               "Đây là điểm biển gần TP.HCM, hợp cho chuyến cuối tuần dài của gia đình."],
-     "faq": [("Nha Trang mùa nào biển đẹp?", "Từ tháng 1 đến tháng 8 biển êm, nắng nhiều. Tháng 10–12 có mưa và gió mùa."),
-             ("Tour 4 đảo có hợp với trẻ nhỏ không?", "Hợp, lịch trình có tắm biển ở bãi nông. Nên mang kem chống nắng và nón cho bé.")]},
+     "desc": "Kinh nghiệm du lịch Nha Trang tự túc: mùa biển đẹp, tour 4 đảo, lặn Hòn Mun, tháp Bà Ponagar, tắm bùn, bún chả cá. Gợi ý đặt khách sạn và vé VinWonders.",
+     "intro": "Nha Trang ở Khánh Hòa có vịnh biển đẹp, bãi tắm ngay trung tâm thành phố và nhiều đảo nhỏ để đi tàu, lặn ngắm san hô. Đây là điểm biển gần TP.HCM, hợp cho chuyến cuối tuần dài.",
+     "when": "Từ tháng 1 đến tháng 8 biển êm, nắng nhiều. Tháng 10–12 có mưa và gió mùa.",
+     "go": "Bay tới sân bay Cam Ranh, cách trung tâm khoảng 35 km. Từ TP.HCM có thể đi tàu hỏa hoặc xe giường nằm.",
+     "stay": "Ở đường Trần Phú ven biển để ra biển và đi ăn tiện nhất.",
+     "see": [("Tour 4 đảo", "Đi tàu tắm biển, lặn san hô trong một ngày."), ("Hòn Mun", "Khu bảo tồn biển, lặn ngắm san hô đẹp."),
+             ("Tháp Bà Ponagar", "Đền tháp Chăm cổ bên sông Cái."), ("Tắm bùn khoáng", "Thư giãn sau ngày đi biển."), ("VinWonders Nha Trang", "Khu vui chơi trên đảo, đi bằng cáp treo hoặc tàu.")],
+     "eat": ["Bún chả cá", "Nem nướng Ninh Hòa", "Bánh căn", "Hải sản"],
+     "faq": [("Nha Trang nên đi mấy ngày?", "3 ngày 2 đêm: một ngày đi đảo, một ngày tham quan thành phố và tắm bùn."),
+             ("Tour 4 đảo có hợp với trẻ nhỏ không?", "Hợp, có chỗ tắm biển nước nông. Nên mang kem chống nắng và nón cho bé.")],
+     "gear": ["kem-chong-nang", "ao-phao-tre-em", "tui-chong-nuoc"]},
 ]
 
-T_INC = ["Xe hoặc vé máy bay khứ hồi theo chương trình", "Khách sạn tiêu chuẩn 3 sao, 2 người/phòng", "Các bữa ăn ghi trong lịch trình",
-         "Vé tham quan các điểm ghi trong lịch trình", "Hướng dẫn viên suốt tuyến", "Bảo hiểm du lịch theo quy định"]
-T_EXC = ["Thuế VAT (nếu cần xuất hóa đơn)", "Phụ thu phòng đơn", "Chi phí cá nhân, đồ uống ngoài bữa chính",
-         "Tiền tip hướng dẫn viên, tài xế", "Vé các trò chơi tự chọn"]
-T_CAN = ["Hủy trước 15 ngày: phí 10% giá tour", "Hủy từ 7 đến 14 ngày: phí 30% giá tour", "Hủy từ 3 đến 6 ngày: phí 50% giá tour",
-         "Hủy trong vòng 2 ngày hoặc không đến: phí 100% giá tour", "Vé máy bay đã xuất: theo điều kiện của hãng bay"]
-
-TOURS = [
-    {"slug": "tour-da-lat-3-ngay-2-dem", "dest": "da-lat", "name": "Tour Đà Lạt 3 ngày 2 đêm cho cả nhà", "days": "3 ngày 2 đêm", "from": "TP.HCM", "price": 2690000, "kid": "75%", "go": "Xe giường nằm",
-     "it": [("Ngày 1", "Đón khách, đi xe tới Đà Lạt, nhận phòng. Chiều dạo hồ Xuân Hương, tối chợ đêm."),
-            ("Ngày 2", "Đồi chè Cầu Đất, vườn dâu cho bé tự hái, thác Datanla đi máng trượt."),
-            ("Ngày 3", "Ga xe lửa cổ, mua đặc sản, trả phòng, về lại điểm đón.")]},
-    {"slug": "tour-phu-quoc-4-ngay-3-dem", "dest": "phu-quoc", "name": "Tour Phú Quốc 4 ngày 3 đêm nghỉ dưỡng biển", "days": "4 ngày 3 đêm", "from": "TP.HCM", "price": 4990000, "kid": "80%", "go": "Máy bay",
-     "it": [("Ngày 1", "Bay tới Phú Quốc, nhận phòng resort gần biển, tự do tắm biển."),
-            ("Ngày 2", "Tàu đi câu cá, lặn ngắm san hô 3 đảo phía Nam, ăn trưa trên tàu."),
-            ("Ngày 3", "Tự do nghỉ ngơi hoặc vui chơi công viên (vé tự túc). Tối ngắm hoàng hôn."),
-            ("Ngày 4", "Chợ đặc sản, trả phòng, bay về.")]},
-    {"slug": "tour-ha-long-2-ngay-1-dem-du-thuyen", "dest": "ha-long", "name": "Tour Hạ Long 2 ngày 1 đêm ngủ du thuyền", "days": "2 ngày 1 đêm", "from": "Hà Nội", "price": 3290000, "kid": "70%", "go": "Xe limousine",
-     "it": [("Ngày 1", "Đón khách tại Hà Nội, tới Hạ Long, lên du thuyền, ăn trưa. Chiều chèo kayak, tắm biển, tối câu mực."),
-            ("Ngày 2", "Tập thể dục trên boong, thăm hang Sửng Sốt, ăn trưa, về Hà Nội.")]},
-    {"slug": "tour-sa-pa-3-ngay-2-dem", "dest": "sa-pa", "name": "Tour Sa Pa 3 ngày 2 đêm ruộng bậc thang", "days": "3 ngày 2 đêm", "from": "Hà Nội", "price": 2890000, "kid": "75%", "go": "Xe giường nằm",
-     "it": [("Ngày 1", "Xe tới Sa Pa, nhận phòng, chiều đi bản Cát Cát nhẹ nhàng."),
-            ("Ngày 2", "Lên Fansipan bằng cáp treo (vé tự chọn), chiều nhà thờ Đá, chợ Sa Pa."),
-            ("Ngày 3", "Ngắm ruộng bậc thang Lao Chải, ăn trưa, về Hà Nội.")]},
-    {"slug": "tour-da-nang-hoi-an-4-ngay-3-dem", "dest": "da-nang-hoi-an", "name": "Tour Đà Nẵng – Hội An 4 ngày 3 đêm", "days": "4 ngày 3 đêm", "from": "Hà Nội hoặc TP.HCM", "price": 4590000, "kid": "80%", "go": "Máy bay",
-     "it": [("Ngày 1", "Bay tới Đà Nẵng, nhận phòng gần biển Mỹ Khê, tối xem cầu Rồng."),
-            ("Ngày 2", "Bà Nà Hills cả ngày (vé cáp treo đã gồm)."),
-            ("Ngày 3", "Rừng dừa Bảy Mẫu đi thuyền thúng, tối dạo phố cổ Hội An thả đèn hoa đăng."),
-            ("Ngày 4", "Chùa Linh Ứng, mua đặc sản, bay về.")]},
-    {"slug": "tour-nha-trang-3-ngay-2-dem", "dest": "nha-trang", "name": "Tour Nha Trang 3 ngày 2 đêm đi 4 đảo", "days": "3 ngày 2 đêm", "from": "TP.HCM", "price": 2990000, "kid": "75%", "go": "Xe giường nằm",
-     "it": [("Ngày 1", "Xe tới Nha Trang, nhận phòng, chiều tắm biển, tối chợ đêm."),
-            ("Ngày 2", "Tàu đi 4 đảo: lặn ngắm san hô, tắm biển, tiệc nổi trên biển."),
-            ("Ngày 3", "Tháp Bà Ponagar, tắm bùn khoáng (tự chọn), về lại điểm đón.")]},
+# Đồ du lịch gắn link Shopee. "q" là từ khóa tìm trên Shopee (link tạm); thay bằng link affiliate thật qua LINKS["shopee:<id>"].
+GEAR = [
+    {"id": "vali-xach-tay", "name": "Vali xách tay 20 inch", "q": "vali kéo size 20 xách tay", "tip": "Đủ cho chuyến 3–4 ngày và mang lên máy bay. Chọn loại bánh xe xoay 360°, khóa số."},
+    {"id": "tui-chong-nuoc", "name": "Túi chống nước", "q": "túi chống nước đi biển", "tip": "Giữ điện thoại, giấy tờ khô ráo khi đi tàu, lặn san hô hoặc chèo kayak."},
+    {"id": "kem-chong-nang", "name": "Kem chống nắng", "q": "kem chống nắng đi biển", "tip": "Chọn loại chống nước, SPF 50 trở lên. Trẻ em dùng loại riêng cho da nhạy cảm."},
+    {"id": "ao-phao-tre-em", "name": "Áo phao trẻ em", "q": "áo phao trẻ em", "tip": "Tàu có áo phao nhưng ít size nhỏ. Mang áo vừa người bé sẽ an toàn hơn."},
+    {"id": "ao-am", "name": "Áo khoác gió, áo ấm", "q": "áo khoác gió du lịch", "tip": "Cần cho Đà Lạt, Sa Pa vì đêm lạnh. Loại gấp gọn bỏ vừa túi xách."},
+    {"id": "giay-di-bo", "name": "Giày đi bộ, trekking", "q": "giày trekking", "tip": "Đế bám tốt cho đường dốc, trơn ở Sa Pa và các bản làng."},
+    {"id": "sac-du-phong", "name": "Sạc dự phòng", "q": "sạc dự phòng 10000mah", "tip": "Loại 10.000 mAh mang lên máy bay được, đủ sạc điện thoại 2 lần."},
+    {"id": "goi-chu-u", "name": "Gối chữ U", "q": "gối chữ u du lịch", "tip": "Ngủ ngon hơn trên xe giường nằm và máy bay."},
+    {"id": "thuoc-say-xe", "name": "Vòng chống say xe", "q": "vòng chống say xe", "tip": "Đeo cổ tay, hợp cho đường đèo lên Đà Lạt và đi tàu. Hỏi dược sĩ nếu cần thuốc."},
 ]
 
 POSTS = [
     {"slug": "du-lich-voi-con-nho-can-mang-gi", "tag": "Gia đình", "dest": None, "date": "2026-12-09",
-     "t": "Đi du lịch với con nhỏ cần mang gì?", "desc": "Danh sách đồ cần mang khi đi du lịch cùng trẻ nhỏ: thuốc, đồ ăn vặt, quần áo dự phòng và mẹo chọn tour nhẹ nhàng cho bé.",
+     "t": "Đi du lịch với con nhỏ cần mang gì?", "desc": "Danh sách đồ cần mang khi đi du lịch cùng trẻ nhỏ: thuốc, đồ ăn vặt, quần áo dự phòng, áo phao và mẹo chọn lịch trình nhẹ nhàng cho bé.",
      "b": ["Mang đủ thuốc hạ sốt, men tiêu hóa, kem chống muỗi và kem chống nắng cho bé.",
            "Chuẩn bị đồ ăn vặt quen thuộc cho những đoạn xe dài, thêm một bộ quần áo dự phòng trong túi xách tay.",
-           "Chọn tour có giờ nghỉ trưa và khách sạn gần điểm chơi để bé không quá mệt."]},
-    {"slug": "doc-chuong-trinh-tour-truoc-khi-dat-coc", "tag": "Kinh nghiệm", "dest": None, "date": "2026-12-09",
-     "t": "Đọc gì trong chương trình tour trước khi đặt cọc", "desc": "Những mục cần đọc kỹ trong chương trình tour: giá gồm và không gồm, chính sách hủy, giấy phép công ty lữ hành.",
-     "b": ["Xem kỹ mục giá gồm và không gồm: VAT, phụ thu phòng đơn, vé trò chơi thường nằm ở phần không gồm.",
-           "Hỏi rõ chính sách hủy và đổi ngày, nhất là vào mùa cao điểm.",
-           "Kiểm tra tên công ty lữ hành và giấy phép, chuyển tiền vào tài khoản công ty, có hợp đồng."]},
+           "Chọn lịch trình có giờ nghỉ trưa và khách sạn gần điểm chơi để bé không quá mệt."],
+     "gear": ["ao-phao-tre-em", "kem-chong-nang", "goi-chu-u"]},
+    {"slug": "dat-tour-online-can-luu-y-gi", "tag": "Kinh nghiệm", "dest": None, "date": "2026-12-09",
+     "t": "Đặt tour, vé tham quan online cần lưu ý gì?", "desc": "Những điều cần đọc kỹ khi đặt tour và vé tham quan online: giá gồm và không gồm, điều kiện hủy, giờ đón, đánh giá của người đi trước.",
+     "b": ["Đọc kỹ phần giá gồm và không gồm: phí đưa đón, bữa ăn, vé trò chơi thường tính riêng.",
+           "Xem điều kiện hủy và đổi ngày trước khi thanh toán, nhất là vào mùa cao điểm.",
+           "Đọc đánh giá mới nhất của người đi trước, ưu tiên dịch vụ có nhiều đánh giá kèm ảnh thật."],
+     "gear": ["sac-du-phong", "vali-xach-tay"]},
     {"slug": "da-lat-mua-nao-dep-nhat", "tag": "Đà Lạt", "dest": "da-lat", "date": "2026-12-09",
      "t": "Đà Lạt mùa nào đẹp nhất?", "desc": "Đà Lạt đẹp nhất vào mùa nào, mùa mưa có nên đi không và cần chuẩn bị gì cho chuyến đi Đà Lạt cùng gia đình.",
      "b": ["Tháng 12 đến tháng 3 trời khô, se lạnh, nhiều hoa, hợp đi cùng gia đình.",
            "Tháng 5 đến tháng 10 là mùa mưa, mưa chiều nhiều nhưng giá phòng mềm hơn.",
-           "Dù mùa nào, nên mang áo ấm vì đêm Đà Lạt lạnh."]},
+           "Dù mùa nào, nên mang áo ấm vì đêm Đà Lạt lạnh."],
+     "gear": ["ao-am", "thuoc-say-xe"]},
 ]
 
 CREDITS = [
