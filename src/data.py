@@ -71,6 +71,22 @@ DEST = [
      "faq": [("Đi Sa Pa mấy ngày?", "3 ngày 2 đêm là vừa: một ngày Fansipan, một ngày đi bản và ruộng bậc thang."),
              ("Lên Fansipan có phải leo bộ không?", "Không, có cáp treo lên gần đỉnh, chỉ còn một đoạn bậc thang ngắn.")],
      "gear": ["ao-am", "giay-di-bo", "sac-du-phong"]},
+    {"slug": "ta-xua", "name": "Tà Xùa", "img": "ta-xua",
+     "desc": "Kinh nghiệm du lịch Tà Xùa tự túc: mùa săn mây, đường đi từ Hà Nội, sống lưng khủng long, mỏm cá heo, cây cô đơn, homestay, món ngon và lịch trình 2 ngày 1 đêm.",
+     "intro": "Tà Xùa thuộc tỉnh Sơn La, nằm trên dãy núi cao hơn 2.800 m, cách Hà Nội khoảng 240 km. Nơi đây được gọi là thiên đường mây của Tây Bắc, nổi tiếng với sống lưng khủng long, đồi chè shan tuyết cổ thụ và bản làng người Mông.",
+     "when": "Mùa săn mây đẹp nhất từ tháng 10 đến tháng 4. Ngày đẹp để có mây là ngày đêm lạnh, sáng sớm trời quang và có nắng. Mây thường dày nhất từ sáng sớm đến khoảng 10 giờ.",
+     "go": "Từ Hà Nội đi theo hướng Sơn Tây, cầu Trung Hà, quốc lộ 32 rồi quốc lộ 37 lên Phù Yên, Bắc Yên. Có xe limousine chạy đêm, đi khoảng 5 tiếng. Đường lên trung tâm Tà Xùa đã đổ bê tông nhưng hẹp, dốc và nhiều khúc cua.",
+     "stay": "Tà Xùa chủ yếu là homestay và nhà nghỉ nhỏ, tập trung quanh trung tâm xã. Có nơi ở nhà sàn ngủ chung, có nơi có phòng riêng hoặc bungalow nhìn ra thung lũng. Dịp lễ Tết nên đặt phòng sớm vì số phòng ít.",
+     "see": [("Sống lưng khủng long", "Đoạn sống núi dài khoảng 1,5 km, hai bên là thung lũng sâu. Sáng sớm mây phủ kín bên dưới, đây là điểm săn mây nổi tiếng nhất Tây Bắc."),
+             ("Mỏm cá heo", "Hai phiến đá phủ rêu nhô ra như chú cá heo bơi giữa biển mây, nằm trên đường đi đồi chè."),
+             ("Cây cô đơn", "Cây táo mèo đứng một mình trên đỉnh đồi, là chỗ ngắm hoàng hôn đẹp, nhất là khoảng 17 giờ 30."),
+             ("Đồi chè shan tuyết cổ thụ", "Những cây chè hơn trăm năm tuổi mọc giữa mây mù. Nên mua ít trà Tà Xùa làm quà."),
+             ("Thảo nguyên Tà Xùa", "Đồi cỏ rộng, đường dễ đi, hợp để chụp ảnh, dã ngoại và cắm trại."),
+             ("Quán cà phê ngắm mây", "Nhiều quán có hiên nhìn thẳng ra thung lũng, ngồi uống trà nóng chờ mây lên hoặc ngắm hoàng hôn.")],
+     "eat": ["Cháo mắc nhung", "Lẩu gà đen", "Thịt trâu gác bếp", "Cơm lam", "Xôi ngũ sắc", "Cá hồi, cá tầm"],
+     "faq": [("Tà Xùa đi mấy ngày là đủ?", "2 ngày 1 đêm là vừa: chiều tới ngắm hoàng hôn, sáng hôm sau săn mây ở sống lưng khủng long rồi về."),
+             ("Đi Tà Xùa có nhất thiết tự lái xe máy không?", "Không. Nếu chưa quen đường đèo dốc, hãy đi xe limousine lên rồi thuê xe ôm người địa phương chở đi các điểm.")],
+     "gear": ["ao-am", "giay-di-bo", "thuoc-say-xe"]},
     {"slug": "da-nang-hoi-an", "name": "Đà Nẵng – Hội An", "img": "da-nang-hoi-an",
      "desc": "Kinh nghiệm du lịch Đà Nẵng – Hội An tự túc: mùa đẹp, biển Mỹ Khê, Bà Nà Hills, phố cổ Hội An, rừng dừa Bảy Mẫu, mì Quảng, cao lầu. Gợi ý đặt khách sạn và vé Bà Nà.",
      "intro": "Đà Nẵng có biển Mỹ Khê dài, Bà Nà Hills và cầu Rồng. Cách khoảng 30 km là phố cổ Hội An, Di sản văn hóa thế giới, đẹp nhất khi lên đèn lồng buổi tối. Gộp hai nơi trong một chuyến là hợp lý nhất.",
@@ -133,6 +149,10 @@ POSTS = [
 
 # Ảnh: Unsplash (giấy phép Unsplash, dùng miễn phí cả thương mại). (mô tả, tác giả, giấy phép, link, khóa ảnh)
 CREDITS = [
+    ('Biển mây phủ thung lũng vùng núi Tà Xùa', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/a-view-of-a-valley-with-mountains-in-the-background-GwvxlZqyIaI', 'ta-xua'),
+    ('Núi đồi trùng điệp ở Tà Xùa', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/green-rolling-hills-and-mountains-under-a-cloudy-sky-80q0LTzUs_g', 'tx-doi'),
+    ('Đồi cỏ và mây vùng núi Tà Xùa', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/rolling-hills-and-misty-clouds-in-a-mountain-landscape-4J7Rux7LMLo', 'tx-thao'),
+    ('Biển mây và bản làng lên đèn lúc chập tối', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/mountain-village-lights-glow-through-fog-at-dusk-yp0F4YCrgK4', 'tx-may'),
     ('Vịnh Hạ Long lúc hoàng hôn nhìn từ trên cao', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/karst-islands-in-the-ocean-at-sunset-wTJQjCQm90k', 'home'),
     ('Đồi thông Đà Lạt trong sương sớm', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/a-grassy-field-with-trees-and-mountains-in-the-background-Fl3bY0hWXv4', 'da-lat'),
     ('Bãi biển cát trắng nước xanh ở Phú Quốc', "Unsplash", "Giấy phép Unsplash", 'https://unsplash.com/photos/a-beach-with-palm-trees-and-a-white-sand-beach-r6CIzamxaek', 'phu-quoc'),
@@ -175,6 +195,7 @@ PLACE_IMG = {
     "sa-pa": ["sp-fan", "sp-ban", "sp-ruong", None, "sp-deo"],
     "da-nang-hoi-an": ["dn-bien", "dn-cau", "dn-pho", "dn-dua", "dn-nhs"],
     "nha-trang": ["nt-dao", "nt-sanho", "nt-thap", "nt-bun", None],
+    "ta-xua": ["tx-doi", None, None, None, "tx-thao", "tx-may"],
 }
 
 # Phần mở rộng cho bài cẩm nang (theo dàn bài các web top Google):
@@ -210,4 +231,10 @@ EXTRA = {
         "cost": ["Vé máy bay, tàu hỏa hoặc xe giường nằm", "Khách sạn đường Trần Phú: view biển đắt hơn", "Tour 4 đảo và vé VinWonders", "Ăn hải sản và bún chả cá"],
         "plan": [("Ngày 1", "Tới Nha Trang, tắm biển, tối dạo chợ đêm."), ("Ngày 2", "Tour 4 đảo lặn ngắm san hô."), ("Ngày 3", "Sáng tháp Bà Ponagar, tắm bùn khoáng, chiều về.")],
         "tips": ["Đi tour đảo vào mùa biển êm từ tháng 1 đến tháng 8.", "Sân bay Cam Ranh khá xa, đặt xe đón trước.", "Mang kính bơi riêng để lặn ngắm san hô.", "Hỏi giá hải sản trước khi gọi món."]},
+    "ta-xua": {
+        "move": "Ở Tà Xùa có thể thuê xe máy để đi các điểm. Đường hẹp, dốc, nhiều cua và có đoạn sát vực, nên người chưa vững tay lái hãy thuê xe ôm người địa phương và hỏi giá trước.",
+        "cost": ["Xe từ Hà Nội: limousine chạy đêm hoặc xe khách, đi về trong 2 ngày", "Homestay, nhà nghỉ: giá mềm, dịp lễ tăng và dễ hết phòng", "Thuê xe máy hoặc xe ôm đi các điểm săn mây", "Ăn uống và đồ uống ở quán cà phê ngắm mây"],
+        "plan": [("Ngày 1", "Đi xe đêm từ Hà Nội, sáng sớm tới Tà Xùa, nghỉ ngơi. Chiều đi đồi chè, mỏm cá heo, cây cô đơn và ngắm hoàng hôn."), ("Ngày 2", "Dậy từ 5 giờ đi sống lưng khủng long săn mây, ăn sáng, ghé thảo nguyên rồi trả phòng, về Hà Nội.")],
+        "tips": ["Xem dự báo thời tiết: đêm lạnh, ngày nắng thì dễ có mây.", "Không nên lên Tà Xùa vào ban đêm khi tự lái.", "Đi theo nhóm nhỏ, mang áo ấm và áo mưa.", "Tôn trọng phong tục người Mông, xin phép trước khi chụp ảnh người dân."]},
 }
+
